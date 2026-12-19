@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      # Pin third-party actions to immutable commit SHAs rather than mutable tags.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22.16.0"
+
+      - name: Install pinned CI tooling
+        run: python -m pip install --disable-pip-version-check "uv==0.12.0"
+      - name: Enable the lockfile's pnpm version
+        run: corepack enable
+      - name: Install locked dependencies
+        run: |
+          uv sync --extra dev --frozen
+          pnpm install --frozen-lockfile
+      - name: Python tests
+        run: uv run --no-sync pytest -q
+      - name: Frontend tests
+        run: pnpm test
+      - name: Generated licenses and browser bundle are current
+        run: ./scripts/verify-generated.sh
+      - name: Public-tree data boundary
+        run: python scripts/public-release-audit.py --scope current
+      - name: Build and inspect wheel
+        run: |
+          uv build --wheel --out-dir dist
+          python scripts/verify-wheel.py dist/*.whl
+      - name: Audit locked Python dependencies
+        run: |
+          uv export --locked --all-extras --no-emit-project --format requirements-txt --output-file /tmp/requirements.txt
+          uv run --isolated --with "pip-audit==2.9.0" pip-audit --requirement /tmp/requirements.txt
+      - name: Audit locked JavaScript dependencies
+        run: pnpm audit --audit-level=moderate

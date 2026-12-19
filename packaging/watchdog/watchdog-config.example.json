@@ -1,0 +1,8 @@
+{
+  "source_root": "/absolute/example-directory/.codex/sessions",
+  "state_path": "/absolute/example-directory/Library/Application Support/AgentUsageInsights/watchdog-state.json",
+  "spike_30m_tokens": 18000000,
+  "top_session_30m_tokens": 8000000,
+  "top_session_24h_tokens": 240000000,
+  "recovery_ratio": 0.8
+}

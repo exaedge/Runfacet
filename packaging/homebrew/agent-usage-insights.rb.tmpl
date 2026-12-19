@@ -1,0 +1,54 @@
+class AgentUsageInsights < Formula
+  include Language::Python::Virtualenv
+
+  desc "Local analytics for AI coding workloads"
+  homepage "https://github.com/exaedge/Runfacet"
+  url "RELEASE_SOURCE_URL"
+  sha256 "RELEASE_SOURCE_SHA256"
+  license "Apache-2.0"
+
+  depends_on "RELEASE_PYTHON_FORMULA"
+
+  # RELEASE_PYTHON_RESOURCES
+
+  def install
+    virtualenv_install_with_resources
+  end
+
+  def post_install
+    (var/"agent-usage-insights").mkpath
+    (var/"log").mkpath
+  end
+
+  service do
+    name macos: "ai.exaedge.agent-usage-insights"
+    run opt_bin/"agent-usage-insights"
+    run_at_load true
+    keep_alive true
+    restart_delay 5
+    process_type :background
+    working_dir var/"agent-usage-insights"
+    environment_variables(
+      AGENT_USAGE_DB: (var/"agent-usage-insights/agent-usage-insights.sqlite3").to_s,
+      AGENT_USAGE_PRICING_PROFILE: (var/"agent-usage-insights/agent-usage-insights.pricing-profile.json").to_s,
+      AGENT_USAGE_PORT: "8765",
+      PATH: std_service_path_env,
+    )
+    log_path var/"log/agent-usage-insights.log"
+    error_log_path var/"log/agent-usage-insights-error.log"
+  end
+
+  test do
+    ENV["AGENT_USAGE_DB"] = testpath/"usage.sqlite3"
+    ENV["AGENT_USAGE_PRICING_PROFILE"] = testpath/"pricing-profile.json"
+    ENV["CODEX_SESSIONS_DIR"] = testpath/"sessions"
+    (testpath/"sessions").mkpath
+
+    system libexec/"bin/python", "-c", <<~PYTHON
+      from agent_usage_insights.app import create_app, default_static_dir
+      app = create_app()
+      assert app.state.usage_service.store.wal_enabled()
+      assert default_static_dir() is not None
+    PYTHON
+  end
+end

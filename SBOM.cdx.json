@@ -1,0 +1,5394 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:npm/%40babel/code-frame@7.29.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/code-frame",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/code-frame@7.29.7",
+      "type": "library",
+      "version": "7.29.7"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/compat-data@7.29.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/compat-data",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/compat-data@7.29.7",
+      "type": "library",
+      "version": "7.29.7"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/core@7.29.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/core",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/core@7.29.7",
+      "type": "library",
+      "version": "7.29.7"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/generator@7.29.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/generator",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/generator@7.29.8",
+      "type": "library",
+      "version": "7.29.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/helper-compilation-targets@7.29.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/helper-compilation-targets",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/helper-compilation-targets@7.29.7",
+      "type": "library",
+      "version": "7.29.7"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/helper-globals@7.29.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/helper-globals",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/helper-globals@7.29.7",
+      "type": "library",
+      "version": "7.29.7"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/helper-module-imports@7.29.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/helper-module-imports",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/helper-module-imports@7.29.7",
+      "type": "library",
+      "version": "7.29.7"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/helper-module-transforms@7.29.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/helper-module-transforms",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/helper-module-transforms@7.29.7",
+      "type": "library",
+      "version": "7.29.7"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/helper-plugin-utils@7.29.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/helper-plugin-utils",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/helper-plugin-utils@7.29.7",
+      "type": "library",
+      "version": "7.29.7"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/helper-string-parser@7.29.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/helper-string-parser",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/helper-string-parser@7.29.7",
+      "type": "library",
+      "version": "7.29.7"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/helper-validator-identifier@7.29.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/helper-validator-identifier",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/helper-validator-identifier@7.29.7",
+      "type": "library",
+      "version": "7.29.7"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/helper-validator-option@7.29.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/helper-validator-option",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/helper-validator-option@7.29.7",
+      "type": "library",
+      "version": "7.29.7"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/helpers@7.29.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/helpers",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/helpers@7.29.7",
+      "type": "library",
+      "version": "7.29.7"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/parser@7.29.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/parser",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/parser@7.29.8",
+      "type": "library",
+      "version": "7.29.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/plugin-transform-react-jsx-self@7.29.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/plugin-transform-react-jsx-self",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/plugin-transform-react-jsx-self@7.29.7",
+      "type": "library",
+      "version": "7.29.7"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/plugin-transform-react-jsx-source@7.29.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/plugin-transform-react-jsx-source",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/plugin-transform-react-jsx-source@7.29.7",
+      "type": "library",
+      "version": "7.29.7"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/template@7.29.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/template",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/template@7.29.7",
+      "type": "library",
+      "version": "7.29.7"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/traverse@7.29.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/traverse",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/traverse@7.29.8",
+      "type": "library",
+      "version": "7.29.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40babel/types@7.29.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@babel/types",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40babel/types@7.29.8",
+      "type": "library",
+      "version": "7.29.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/aix-ppc64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/aix-ppc64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/aix-ppc64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/android-arm64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/android-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/android-arm64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/android-arm@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/android-arm",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/android-arm@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/android-x64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/android-x64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/android-x64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/darwin-arm64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/darwin-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/darwin-arm64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/darwin-x64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/darwin-x64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/darwin-x64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/freebsd-arm64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/freebsd-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/freebsd-arm64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/freebsd-x64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/freebsd-x64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/freebsd-x64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/linux-arm64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/linux-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/linux-arm64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/linux-arm@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/linux-arm",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/linux-arm@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/linux-ia32@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/linux-ia32",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/linux-ia32@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/linux-loong64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/linux-loong64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/linux-loong64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/linux-mips64el@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/linux-mips64el",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/linux-mips64el@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/linux-ppc64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/linux-ppc64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/linux-ppc64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/linux-riscv64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/linux-riscv64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/linux-riscv64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/linux-s390x@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/linux-s390x",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/linux-s390x@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/linux-x64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/linux-x64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/linux-x64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/netbsd-arm64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/netbsd-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/netbsd-arm64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/netbsd-x64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/netbsd-x64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/netbsd-x64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/openbsd-arm64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/openbsd-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/openbsd-arm64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/openbsd-x64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/openbsd-x64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/openbsd-x64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/openharmony-arm64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/openharmony-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/openharmony-arm64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/sunos-x64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/sunos-x64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/sunos-x64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/win32-arm64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/win32-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/win32-arm64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/win32-ia32@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/win32-ia32",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/win32-ia32@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/win32-x64@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@esbuild/win32-x64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40esbuild/win32-x64@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40jridgewell/gen-mapping@0.3.13",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@jridgewell/gen-mapping",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40jridgewell/gen-mapping@0.3.13",
+      "type": "library",
+      "version": "0.3.13"
+    },
+    {
+      "bom-ref": "pkg:npm/%40jridgewell/remapping@2.3.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@jridgewell/remapping",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40jridgewell/remapping@2.3.5",
+      "type": "library",
+      "version": "2.3.5"
+    },
+    {
+      "bom-ref": "pkg:npm/%40jridgewell/resolve-uri@3.1.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@jridgewell/resolve-uri",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40jridgewell/resolve-uri@3.1.2",
+      "type": "library",
+      "version": "3.1.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40jridgewell/sourcemap-codec@1.6.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@jridgewell/sourcemap-codec",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40jridgewell/sourcemap-codec@1.6.0",
+      "type": "library",
+      "version": "1.6.0"
+    },
+    {
+      "bom-ref": "pkg:npm/%40jridgewell/trace-mapping@0.3.31",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@jridgewell/trace-mapping",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40jridgewell/trace-mapping@0.3.31",
+      "type": "library",
+      "version": "0.3.31"
+    },
+    {
+      "bom-ref": "pkg:npm/%40oxc-project/types@0.149.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@oxc-project/types",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40oxc-project/types@0.149.0",
+      "type": "library",
+      "version": "0.149.0"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.2.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/binding-android-arm-eabi",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.2.8",
+      "type": "library",
+      "version": "1.2.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/binding-android-arm64@1.2.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/binding-android-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-android-arm64@1.2.8",
+      "type": "library",
+      "version": "1.2.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/binding-darwin-arm64@1.2.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/binding-darwin-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-darwin-arm64@1.2.8",
+      "type": "library",
+      "version": "1.2.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/binding-darwin-x64@1.2.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/binding-darwin-x64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-darwin-x64@1.2.8",
+      "type": "library",
+      "version": "1.2.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/binding-freebsd-x64@1.2.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/binding-freebsd-x64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-freebsd-x64@1.2.8",
+      "type": "library",
+      "version": "1.2.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.2.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/binding-linux-arm-gnueabihf",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.2.8",
+      "type": "library",
+      "version": "1.2.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.2.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/binding-linux-arm64-gnu",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.2.8",
+      "type": "library",
+      "version": "1.2.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.2.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/binding-linux-arm64-musl",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.2.8",
+      "type": "library",
+      "version": "1.2.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.2.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/binding-linux-ppc64-gnu",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.2.8",
+      "type": "library",
+      "version": "1.2.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.2.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/binding-linux-s390x-gnu",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.2.8",
+      "type": "library",
+      "version": "1.2.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.2.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.2.8",
+      "type": "library",
+      "version": "1.2.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.2.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/binding-linux-x64-musl",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.2.8",
+      "type": "library",
+      "version": "1.2.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.2.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/binding-openharmony-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.2.8",
+      "type": "library",
+      "version": "1.2.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.2.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/binding-win32-arm64-msvc",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.2.8",
+      "type": "library",
+      "version": "1.2.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.2.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/binding-win32-x64-msvc",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.2.8",
+      "type": "library",
+      "version": "1.2.8"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/pluginutils@1.0.0-rc.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/pluginutils",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/pluginutils@1.0.0-rc.3",
+      "type": "library",
+      "version": "1.0.0-rc.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/pluginutils@1.0.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/pluginutils",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/pluginutils@1.0.1",
+      "type": "library",
+      "version": "1.0.1"
+    },
+    {
+      "bom-ref": "pkg:npm/%40standard-schema/spec@1.1.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@standard-schema/spec",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40standard-schema/spec@1.1.0",
+      "type": "library",
+      "version": "1.1.0"
+    },
+    {
+      "bom-ref": "pkg:npm/%40tailwindcss/node@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@tailwindcss/node",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40tailwindcss/node@4.3.3",
+      "type": "library",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-android-arm64@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@tailwindcss/oxide-android-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40tailwindcss/oxide-android-arm64@4.3.3",
+      "type": "library",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-darwin-arm64@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@tailwindcss/oxide-darwin-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40tailwindcss/oxide-darwin-arm64@4.3.3",
+      "type": "library",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-darwin-x64@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@tailwindcss/oxide-darwin-x64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40tailwindcss/oxide-darwin-x64@4.3.3",
+      "type": "library",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-freebsd-x64@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@tailwindcss/oxide-freebsd-x64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40tailwindcss/oxide-freebsd-x64@4.3.3",
+      "type": "library",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-linux-arm-gnueabihf@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@tailwindcss/oxide-linux-arm-gnueabihf",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40tailwindcss/oxide-linux-arm-gnueabihf@4.3.3",
+      "type": "library",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-linux-arm64-gnu@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@tailwindcss/oxide-linux-arm64-gnu",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40tailwindcss/oxide-linux-arm64-gnu@4.3.3",
+      "type": "library",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-linux-arm64-musl@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@tailwindcss/oxide-linux-arm64-musl",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40tailwindcss/oxide-linux-arm64-musl@4.3.3",
+      "type": "library",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-linux-x64-gnu@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@tailwindcss/oxide-linux-x64-gnu",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40tailwindcss/oxide-linux-x64-gnu@4.3.3",
+      "type": "library",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-linux-x64-musl@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@tailwindcss/oxide-linux-x64-musl",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40tailwindcss/oxide-linux-x64-musl@4.3.3",
+      "type": "library",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-wasm32-wasi@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@tailwindcss/oxide-wasm32-wasi",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40tailwindcss/oxide-wasm32-wasi@4.3.3",
+      "type": "library",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-win32-arm64-msvc@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@tailwindcss/oxide-win32-arm64-msvc",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40tailwindcss/oxide-win32-arm64-msvc@4.3.3",
+      "type": "library",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide-win32-x64-msvc@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@tailwindcss/oxide-win32-x64-msvc",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40tailwindcss/oxide-win32-x64-msvc@4.3.3",
+      "type": "library",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40tailwindcss/oxide@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@tailwindcss/oxide",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40tailwindcss/oxide@4.3.3",
+      "type": "library",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40tailwindcss/vite@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@tailwindcss/vite",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40tailwindcss/vite@4.3.3",
+      "type": "library",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40types/babel__core@7.20.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@types/babel__core",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40types/babel__core@7.20.5",
+      "type": "library",
+      "version": "7.20.5"
+    },
+    {
+      "bom-ref": "pkg:npm/%40types/babel__generator@7.27.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@types/babel__generator",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40types/babel__generator@7.27.0",
+      "type": "library",
+      "version": "7.27.0"
+    },
+    {
+      "bom-ref": "pkg:npm/%40types/babel__template@7.4.4",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@types/babel__template",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40types/babel__template@7.4.4",
+      "type": "library",
+      "version": "7.4.4"
+    },
+    {
+      "bom-ref": "pkg:npm/%40types/babel__traverse@7.28.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@types/babel__traverse",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40types/babel__traverse@7.28.0",
+      "type": "library",
+      "version": "7.28.0"
+    },
+    {
+      "bom-ref": "pkg:npm/%40types/chai@5.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@types/chai",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40types/chai@5.2.3",
+      "type": "library",
+      "version": "5.2.3"
+    },
+    {
+      "bom-ref": "pkg:npm/%40types/deep-eql@4.0.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@types/deep-eql",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40types/deep-eql@4.0.2",
+      "type": "library",
+      "version": "4.0.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40types/estree@1.0.9",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@types/estree",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40types/estree@1.0.9",
+      "type": "library",
+      "version": "1.0.9"
+    },
+    {
+      "bom-ref": "pkg:npm/%40types/react-dom@19.3.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@types/react-dom",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40types/react-dom@19.3.0",
+      "type": "library",
+      "version": "19.3.0"
+    },
+    {
+      "bom-ref": "pkg:npm/%40types/react@19.3.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@types/react",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40types/react@19.3.0",
+      "type": "library",
+      "version": "19.3.0"
+    },
+    {
+      "bom-ref": "pkg:npm/%40vitejs/plugin-react@5.2.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@vitejs/plugin-react",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40vitejs/plugin-react@5.2.0",
+      "type": "library",
+      "version": "5.2.0"
+    },
+    {
+      "bom-ref": "pkg:npm/%40vitest/expect@4.1.11",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@vitest/expect",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40vitest/expect@4.1.11",
+      "type": "library",
+      "version": "4.1.11"
+    },
+    {
+      "bom-ref": "pkg:npm/%40vitest/mocker@4.1.11",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@vitest/mocker",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40vitest/mocker@4.1.11",
+      "type": "library",
+      "version": "4.1.11"
+    },
+    {
+      "bom-ref": "pkg:npm/%40vitest/pretty-format@4.1.11",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@vitest/pretty-format",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40vitest/pretty-format@4.1.11",
+      "type": "library",
+      "version": "4.1.11"
+    },
+    {
+      "bom-ref": "pkg:npm/%40vitest/runner@4.1.11",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@vitest/runner",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40vitest/runner@4.1.11",
+      "type": "library",
+      "version": "4.1.11"
+    },
+    {
+      "bom-ref": "pkg:npm/%40vitest/snapshot@4.1.11",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@vitest/snapshot",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40vitest/snapshot@4.1.11",
+      "type": "library",
+      "version": "4.1.11"
+    },
+    {
+      "bom-ref": "pkg:npm/%40vitest/spy@4.1.11",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@vitest/spy",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40vitest/spy@4.1.11",
+      "type": "library",
+      "version": "4.1.11"
+    },
+    {
+      "bom-ref": "pkg:npm/%40vitest/utils@4.1.11",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@vitest/utils",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40vitest/utils@4.1.11",
+      "type": "library",
+      "version": "4.1.11"
+    },
+    {
+      "bom-ref": "pkg:npm/assertion-error@2.0.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "assertion-error",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/assertion-error@2.0.1",
+      "type": "library",
+      "version": "2.0.1"
+    },
+    {
+      "bom-ref": "pkg:npm/baseline-browser-mapping@2.11.22",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "baseline-browser-mapping",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/baseline-browser-mapping@2.11.22",
+      "type": "library",
+      "version": "2.11.22"
+    },
+    {
+      "bom-ref": "pkg:npm/browserslist@4.28.9",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "browserslist",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/browserslist@4.28.9",
+      "type": "library",
+      "version": "4.28.9"
+    },
+    {
+      "bom-ref": "pkg:npm/caniuse-lite@1.0.30001810",
+      "licenses": [
+        {
+          "expression": "CC-BY-4.0"
+        }
+      ],
+      "name": "caniuse-lite",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-build-only"
+        }
+      ],
+      "purl": "pkg:npm/caniuse-lite@1.0.30001810",
+      "type": "library",
+      "version": "1.0.30001810"
+    },
+    {
+      "bom-ref": "pkg:npm/chai@6.2.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "chai",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/chai@6.2.2",
+      "type": "library",
+      "version": "6.2.2"
+    },
+    {
+      "bom-ref": "pkg:npm/convert-source-map@2.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "convert-source-map",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/convert-source-map@2.0.0",
+      "type": "library",
+      "version": "2.0.0"
+    },
+    {
+      "bom-ref": "pkg:npm/csstype@3.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "csstype",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/csstype@3.2.3",
+      "type": "library",
+      "version": "3.2.3"
+    },
+    {
+      "bom-ref": "pkg:npm/debug@4.4.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "debug",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/debug@4.4.3",
+      "type": "library",
+      "version": "4.4.3"
+    },
+    {
+      "bom-ref": "pkg:npm/detect-libc@2.1.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "detect-libc",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/detect-libc@2.1.2",
+      "type": "library",
+      "version": "2.1.2"
+    },
+    {
+      "bom-ref": "pkg:npm/echarts@6.1.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "echarts",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "bundled-runtime"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/echarts@6.1.0",
+      "type": "library",
+      "version": "6.1.0"
+    },
+    {
+      "bom-ref": "pkg:npm/electron-to-chromium@1.5.427",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "name": "electron-to-chromium",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/electron-to-chromium@1.5.427",
+      "type": "library",
+      "version": "1.5.427"
+    },
+    {
+      "bom-ref": "pkg:npm/enhanced-resolve@5.24.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "enhanced-resolve",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/enhanced-resolve@5.24.5",
+      "type": "library",
+      "version": "5.24.5"
+    },
+    {
+      "bom-ref": "pkg:npm/es-module-lexer@2.3.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "es-module-lexer",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/es-module-lexer@2.3.2",
+      "type": "library",
+      "version": "2.3.2"
+    },
+    {
+      "bom-ref": "pkg:npm/esbuild@0.28.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "esbuild",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/esbuild@0.28.2",
+      "type": "library",
+      "version": "0.28.2"
+    },
+    {
+      "bom-ref": "pkg:npm/escalade@3.2.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "escalade",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/escalade@3.2.0",
+      "type": "library",
+      "version": "3.2.0"
+    },
+    {
+      "bom-ref": "pkg:npm/estree-walker@3.0.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "estree-walker",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/estree-walker@3.0.3",
+      "type": "library",
+      "version": "3.0.3"
+    },
+    {
+      "bom-ref": "pkg:npm/expect-type@1.4.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "expect-type",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/expect-type@1.4.0",
+      "type": "library",
+      "version": "1.4.0"
+    },
+    {
+      "bom-ref": "pkg:npm/fdir@6.5.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "fdir",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/fdir@6.5.0",
+      "type": "library",
+      "version": "6.5.0"
+    },
+    {
+      "bom-ref": "pkg:npm/fsevents@2.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "fsevents",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/fsevents@2.3.3",
+      "type": "library",
+      "version": "2.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/gensync@1.0.0-beta.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "gensync",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/gensync@1.0.0-beta.2",
+      "type": "library",
+      "version": "1.0.0-beta.2"
+    },
+    {
+      "bom-ref": "pkg:npm/graceful-fs@4.2.11",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "name": "graceful-fs",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/graceful-fs@4.2.11",
+      "type": "library",
+      "version": "4.2.11"
+    },
+    {
+      "bom-ref": "pkg:npm/jiti@2.7.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "jiti",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/jiti@2.7.0",
+      "type": "library",
+      "version": "2.7.0"
+    },
+    {
+      "bom-ref": "pkg:npm/js-tokens@4.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "js-tokens",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/js-tokens@4.0.0",
+      "type": "library",
+      "version": "4.0.0"
+    },
+    {
+      "bom-ref": "pkg:npm/jsesc@3.1.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "jsesc",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/jsesc@3.1.0",
+      "type": "library",
+      "version": "3.1.0"
+    },
+    {
+      "bom-ref": "pkg:npm/json5@2.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "json5",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/json5@2.2.3",
+      "type": "library",
+      "version": "2.2.3"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-android-arm64@1.32.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-android-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-android-arm64@1.32.0",
+      "type": "library",
+      "version": "1.32.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-android-arm64@1.33.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-android-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-android-arm64@1.33.0",
+      "type": "library",
+      "version": "1.33.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-darwin-arm64@1.32.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-darwin-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-darwin-arm64@1.32.0",
+      "type": "library",
+      "version": "1.32.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-darwin-arm64@1.33.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-darwin-arm64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-darwin-arm64@1.33.0",
+      "type": "library",
+      "version": "1.33.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-darwin-x64@1.32.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-darwin-x64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-darwin-x64@1.32.0",
+      "type": "library",
+      "version": "1.32.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-darwin-x64@1.33.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-darwin-x64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-darwin-x64@1.33.0",
+      "type": "library",
+      "version": "1.33.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-freebsd-x64@1.32.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-freebsd-x64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-freebsd-x64@1.32.0",
+      "type": "library",
+      "version": "1.32.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-freebsd-x64@1.33.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-freebsd-x64",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-freebsd-x64@1.33.0",
+      "type": "library",
+      "version": "1.33.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-linux-arm-gnueabihf@1.32.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-linux-arm-gnueabihf",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-linux-arm-gnueabihf@1.32.0",
+      "type": "library",
+      "version": "1.32.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-linux-arm-gnueabihf@1.33.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-linux-arm-gnueabihf",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-linux-arm-gnueabihf@1.33.0",
+      "type": "library",
+      "version": "1.33.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-linux-arm64-gnu@1.32.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-linux-arm64-gnu",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-linux-arm64-gnu@1.32.0",
+      "type": "library",
+      "version": "1.32.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-linux-arm64-gnu@1.33.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-linux-arm64-gnu",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-linux-arm64-gnu@1.33.0",
+      "type": "library",
+      "version": "1.33.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-linux-arm64-musl@1.32.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-linux-arm64-musl",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-linux-arm64-musl@1.32.0",
+      "type": "library",
+      "version": "1.32.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-linux-arm64-musl@1.33.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-linux-arm64-musl",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-linux-arm64-musl@1.33.0",
+      "type": "library",
+      "version": "1.33.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-linux-x64-gnu@1.32.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-linux-x64-gnu",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-linux-x64-gnu@1.32.0",
+      "type": "library",
+      "version": "1.32.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-linux-x64-gnu@1.33.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-linux-x64-gnu",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-linux-x64-gnu@1.33.0",
+      "type": "library",
+      "version": "1.33.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-linux-x64-musl@1.32.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-linux-x64-musl",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-linux-x64-musl@1.32.0",
+      "type": "library",
+      "version": "1.32.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-linux-x64-musl@1.33.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-linux-x64-musl",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-linux-x64-musl@1.33.0",
+      "type": "library",
+      "version": "1.33.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-win32-arm64-msvc@1.32.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-win32-arm64-msvc",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-win32-arm64-msvc@1.32.0",
+      "type": "library",
+      "version": "1.32.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-win32-arm64-msvc@1.33.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-win32-arm64-msvc",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-win32-arm64-msvc@1.33.0",
+      "type": "library",
+      "version": "1.33.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-win32-x64-msvc@1.32.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-win32-x64-msvc",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-win32-x64-msvc@1.32.0",
+      "type": "library",
+      "version": "1.32.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss-win32-x64-msvc@1.33.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss-win32-x64-msvc",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-win32-x64-msvc@1.33.0",
+      "type": "library",
+      "version": "1.33.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss@1.32.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss@1.32.0",
+      "type": "library",
+      "version": "1.32.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lightningcss@1.33.0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "lightningcss",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:npm/lightningcss@1.33.0",
+      "type": "library",
+      "version": "1.33.0"
+    },
+    {
+      "bom-ref": "pkg:npm/lru-cache@5.1.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "name": "lru-cache",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/lru-cache@5.1.1",
+      "type": "library",
+      "version": "5.1.1"
+    },
+    {
+      "bom-ref": "pkg:npm/magic-string@0.30.21",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "magic-string",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/magic-string@0.30.21",
+      "type": "library",
+      "version": "0.30.21"
+    },
+    {
+      "bom-ref": "pkg:npm/ms@2.1.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "ms",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/ms@2.1.3",
+      "type": "library",
+      "version": "2.1.3"
+    },
+    {
+      "bom-ref": "pkg:npm/nanoid@3.3.19",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "nanoid",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/nanoid@3.3.19",
+      "type": "library",
+      "version": "3.3.19"
+    },
+    {
+      "bom-ref": "pkg:npm/node-releases@2.0.55",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "node-releases",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/node-releases@2.0.55",
+      "type": "library",
+      "version": "2.0.55"
+    },
+    {
+      "bom-ref": "pkg:npm/obug@2.2.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "obug",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/obug@2.2.1",
+      "type": "library",
+      "version": "2.2.1"
+    },
+    {
+      "bom-ref": "pkg:npm/pathe@2.0.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "pathe",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/pathe@2.0.3",
+      "type": "library",
+      "version": "2.0.3"
+    },
+    {
+      "bom-ref": "pkg:npm/picocolors@1.1.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "name": "picocolors",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/picocolors@1.1.1",
+      "type": "library",
+      "version": "1.1.1"
+    },
+    {
+      "bom-ref": "pkg:npm/picomatch@4.0.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "picomatch",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/picomatch@4.0.7",
+      "type": "library",
+      "version": "4.0.7"
+    },
+    {
+      "bom-ref": "pkg:npm/postcss@8.5.28",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "postcss",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/postcss@8.5.28",
+      "type": "library",
+      "version": "8.5.28"
+    },
+    {
+      "bom-ref": "pkg:npm/react-dom@19.3.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "react-dom",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "bundled-runtime"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/react-dom@19.3.0",
+      "type": "library",
+      "version": "19.3.0"
+    },
+    {
+      "bom-ref": "pkg:npm/react-refresh@0.18.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "react-refresh",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/react-refresh@0.18.0",
+      "type": "library",
+      "version": "0.18.0"
+    },
+    {
+      "bom-ref": "pkg:npm/react@19.3.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "react",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "bundled-runtime"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/react@19.3.0",
+      "type": "library",
+      "version": "19.3.0"
+    },
+    {
+      "bom-ref": "pkg:npm/rolldown@1.2.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "rolldown",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/rolldown@1.2.8",
+      "type": "library",
+      "version": "1.2.8"
+    },
+    {
+      "bom-ref": "pkg:npm/scheduler@0.28.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "scheduler",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "bundled-runtime"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/scheduler@0.28.0",
+      "type": "library",
+      "version": "0.28.0"
+    },
+    {
+      "bom-ref": "pkg:npm/semver@6.3.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "name": "semver",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/semver@6.3.1",
+      "type": "library",
+      "version": "6.3.1"
+    },
+    {
+      "bom-ref": "pkg:npm/siginfo@2.0.0",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "name": "siginfo",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/siginfo@2.0.0",
+      "type": "library",
+      "version": "2.0.0"
+    },
+    {
+      "bom-ref": "pkg:npm/source-map-js@1.2.1",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "source-map-js",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/source-map-js@1.2.1",
+      "type": "library",
+      "version": "1.2.1"
+    },
+    {
+      "bom-ref": "pkg:npm/stackback@0.0.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "stackback",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/stackback@0.0.2",
+      "type": "library",
+      "version": "0.0.2"
+    },
+    {
+      "bom-ref": "pkg:npm/std-env@4.2.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "std-env",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/std-env@4.2.0",
+      "type": "library",
+      "version": "4.2.0"
+    },
+    {
+      "bom-ref": "pkg:npm/tailwindcss@4.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "tailwindcss",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "bundled-runtime"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/tailwindcss@4.3.3",
+      "type": "library",
+      "version": "4.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/tapable@2.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "tapable",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/tapable@2.3.3",
+      "type": "library",
+      "version": "2.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/tinybench@2.9.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "tinybench",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/tinybench@2.9.0",
+      "type": "library",
+      "version": "2.9.0"
+    },
+    {
+      "bom-ref": "pkg:npm/tinyexec@1.3.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "tinyexec",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/tinyexec@1.3.1",
+      "type": "library",
+      "version": "1.3.1"
+    },
+    {
+      "bom-ref": "pkg:npm/tinyglobby@0.2.17",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "tinyglobby",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/tinyglobby@0.2.17",
+      "type": "library",
+      "version": "0.2.17"
+    },
+    {
+      "bom-ref": "pkg:npm/tinyrainbow@3.1.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "tinyrainbow",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/tinyrainbow@3.1.1",
+      "type": "library",
+      "version": "3.1.1"
+    },
+    {
+      "bom-ref": "pkg:npm/tslib@2.3.0",
+      "licenses": [
+        {
+          "expression": "0BSD"
+        }
+      ],
+      "name": "tslib",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "bundled-runtime"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/tslib@2.3.0",
+      "type": "library",
+      "version": "2.3.0"
+    },
+    {
+      "bom-ref": "pkg:npm/typescript@5.9.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "typescript",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/typescript@5.9.3",
+      "type": "library",
+      "version": "5.9.3"
+    },
+    {
+      "bom-ref": "pkg:npm/update-browserslist-db@1.3.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "update-browserslist-db",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/update-browserslist-db@1.3.3",
+      "type": "library",
+      "version": "1.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/vite@8.3.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "vite",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "bundled-runtime"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/vite@8.3.0",
+      "type": "library",
+      "version": "8.3.0"
+    },
+    {
+      "bom-ref": "pkg:npm/vitest@4.1.11",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "vitest",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/vitest@4.1.11",
+      "type": "library",
+      "version": "4.1.11"
+    },
+    {
+      "bom-ref": "pkg:npm/why-is-node-running@2.3.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "why-is-node-running",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/why-is-node-running@2.3.0",
+      "type": "library",
+      "version": "2.3.0"
+    },
+    {
+      "bom-ref": "pkg:npm/yallist@3.1.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "name": "yallist",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/yallist@3.1.1",
+      "type": "library",
+      "version": "3.1.1"
+    },
+    {
+      "bom-ref": "pkg:npm/zrender@6.1.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "zrender",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "bundled-runtime"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/zrender@6.1.0",
+      "type": "library",
+      "version": "6.1.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/annotated-doc@0.0.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "annotated-doc",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "runtime-install-dependency"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/annotated-doc@0.0.5",
+      "type": "library",
+      "version": "0.0.5"
+    },
+    {
+      "bom-ref": "pkg:pypi/annotated-types@0.8.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "annotated-types",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "runtime-install-dependency"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "type": "library",
+      "version": "0.8.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/anyio@4.15.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "anyio",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "runtime-install-dependency"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/anyio@4.15.1",
+      "type": "library",
+      "version": "4.15.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/certifi@2026.7.22",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "name": "certifi",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed-external-build-test-only"
+        }
+      ],
+      "purl": "pkg:pypi/certifi@2026.7.22",
+      "type": "library",
+      "version": "2026.7.22"
+    },
+    {
+      "bom-ref": "pkg:pypi/click@8.5.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "click",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "runtime-install-dependency"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/click@8.5.0",
+      "type": "library",
+      "version": "8.5.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/colorama@0.4.6",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "colorama",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "type": "library",
+      "version": "0.4.6"
+    },
+    {
+      "bom-ref": "pkg:pypi/fastapi@0.141.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "fastapi",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "runtime-install-dependency"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/fastapi@0.141.1",
+      "type": "library",
+      "version": "0.141.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/h11@0.16.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "h11",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "runtime-install-dependency"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/h11@0.16.0",
+      "type": "library",
+      "version": "0.16.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/httpcore@1.0.9",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "httpcore",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/httpcore@1.0.9",
+      "type": "library",
+      "version": "1.0.9"
+    },
+    {
+      "bom-ref": "pkg:pypi/httpx@0.28.1",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "httpx",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/httpx@0.28.1",
+      "type": "library",
+      "version": "0.28.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/idna@3.19",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "idna",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "runtime-install-dependency"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/idna@3.19",
+      "type": "library",
+      "version": "3.19"
+    },
+    {
+      "bom-ref": "pkg:pypi/iniconfig@2.3.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "iniconfig",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/iniconfig@2.3.0",
+      "type": "library",
+      "version": "2.3.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/packaging@26.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "name": "packaging",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/packaging@26.3",
+      "type": "library",
+      "version": "26.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/pluggy@1.6.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "pluggy",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/pluggy@1.6.0",
+      "type": "library",
+      "version": "1.6.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic-core@2.46.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "pydantic-core",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "runtime-install-dependency"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-core@2.46.5",
+      "type": "library",
+      "version": "2.46.5"
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic@2.13.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "pydantic",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "runtime-install-dependency"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic@2.13.5",
+      "type": "library",
+      "version": "2.13.5"
+    },
+    {
+      "bom-ref": "pkg:pypi/pygments@2.21.0",
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ],
+      "name": "pygments",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "type": "library",
+      "version": "2.21.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/pytest@9.1.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "pytest",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/pytest@9.1.1",
+      "type": "library",
+      "version": "9.1.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/starlette@1.6.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "starlette",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "runtime-install-dependency"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/starlette@1.6.0",
+      "type": "library",
+      "version": "1.6.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "licenses": [
+        {
+          "expression": "PSF-2.0"
+        }
+      ],
+      "name": "typing-extensions",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "runtime-install-dependency"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "type": "library",
+      "version": "4.16.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/typing-inspection@0.4.4",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "typing-inspection",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "runtime-install-dependency"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/typing-inspection@0.4.4",
+      "type": "library",
+      "version": "0.4.4"
+    },
+    {
+      "bom-ref": "pkg:pypi/uvicorn@0.52.4",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "uvicorn",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "uv.lock"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "runtime-install-dependency"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:pypi/uvicorn@0.52.4",
+      "type": "library",
+      "version": "0.52.4"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:pypi/agent-usage-insights@0.3.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "agent-usage-insights",
+      "purl": "pkg:pypi/agent-usage-insights@0.3.5",
+      "type": "application",
+      "version": "0.3.5"
+    },
+    "properties": [
+      {
+        "name": "agent-usage-insights:uv-lock-sha256",
+        "value": "3ec1bdd665661a0f2b1fb8e0ab9b59e4eedc0ee94f7bff397d8a157e62c6ea92"
+      },
+      {
+        "name": "agent-usage-insights:pnpm-lock-sha256",
+        "value": "c367d69d4d81a5407dbf1badcb877c8a8b474693f0fd2cd5d2f042a7feaa4789"
+      },
+      {
+        "name": "agent-usage-insights:scope",
+        "value": "runtime-and-development"
+      }
+    ]
+  },
+  "serialNumber": "urn:uuid:640a4f80-dc8a-5a05-ae02-1cb257b458de",
+  "specVersion": "1.5",
+  "version": 1
+}

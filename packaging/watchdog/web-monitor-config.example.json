@@ -1,0 +1,6 @@
+{
+  "dashboard_port": 28768,
+  "state_path": "~/Library/Application Support/AgentUsageInsights/web-monitor-state.json",
+  "usage_state_path": "~/Library/Application Support/AgentUsageInsights/watchdog-state.json",
+  "probe_timeout_seconds": 30
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BundleProgram</key>
+	<string>Contents/MacOS/AgentUsageInsightsMenuBar</string>
+	<key>Label</key>
+	<string>ai.exaedge.runfacet.usage-limit-history.v4</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>AgentUsageInsightsMenuBar</string>
+		<string>--collect-codex-usage-limits</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>900</integer>
+</dict>
+</plist>

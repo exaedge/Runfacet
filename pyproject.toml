@@ -1,0 +1,37 @@
+[project]
+name = "agent-usage-insights"
+version = "0.3.5"
+description = "Local, privacy-preserving Codex usage insights"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.30,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.0.3,<10", "httpx>=0.27,<1"]
+
+[project.scripts]
+agent-usage-insights = "agent_usage_insights.app:main"
+agent-usage-watchdog = "agent_usage_insights.watchdog:main"
+agent-usage-task-report = "agent_usage_insights.task_report:main"
+agent-usage-pricing = "agent_usage_insights.pricing_update:main"
+
+[project.urls]
+Repository = "https://github.com/exaedge/Runfacet"
+
+[build-system]
+requires = ["hatchling==1.32.0"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_usage_insights"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"SBOM.cdx.json" = "agent_usage_insights/static/SBOM.cdx.json"

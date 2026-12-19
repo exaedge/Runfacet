@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>ai.exaedge.agent-usage-watchdog</string>
+  <key>ProgramArguments</key><array>
+    <string>AGENT_USAGE_WATCHDOG_BIN</string><string>--config</string><string>AGENT_USAGE_WATCHDOG_CONFIG</string>
+    <string>--anomaly-keychain-service</string><string>AGENT_USAGE_WATCHDOG_KEYCHAIN_SERVICE</string>
+    <string>--anomaly-keychain-account</string><string>AGENT_USAGE_WATCHDOG_ANOMALY_KEYCHAIN_ACCOUNT</string>
+    <string>--availability-keychain-service</string><string>AGENT_USAGE_WATCHDOG_KEYCHAIN_SERVICE</string>
+    <string>--availability-keychain-account</string><string>AGENT_USAGE_WATCHDOG_AVAILABILITY_KEYCHAIN_ACCOUNT</string>
+    <string>--disable-dashboard</string>
+  </array>
+  <key>StartInterval</key><integer>300</integer>
+  <key>ProcessType</key><string>Background</string>
+  <key>Umask</key><integer>63</integer>
+  <key>RunAtLoad</key><false/>
+  <key>StandardOutPath</key><string>AGENT_USAGE_WATCHDOG_LOG</string>
+  <key>StandardErrorPath</key><string>AGENT_USAGE_WATCHDOG_ERROR_LOG</string>
+</dict></plist>

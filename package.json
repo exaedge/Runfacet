@@ -1,0 +1,11 @@
+{
+  "name": "agent-usage-insights",
+  "private": true,
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@10.17.1",
+  "scripts": {
+    "dev": "pnpm --dir frontend dev",
+    "build": "pnpm --dir frontend build",
+    "test": "pnpm --dir frontend test"
+  }
+}
