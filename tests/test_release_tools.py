@@ -215,7 +215,9 @@ def test_dependency_license_review_exactly_covers_sbom():
     review = json.loads((ROOT / "DEPENDENCY_LICENSES.json").read_text())
     sbom_components = {item["purl"]: item for item in sbom["components"]}
     review_components = {item["purl"]: item for item in review["components"]}
-    assert len(sbom_components) == 206
+    locked_components = SBOM.python_components() + SBOM.npm_components()
+    assert len(sbom_components) == len(locked_components) == len(sbom["components"])
+    assert set(sbom_components) == {item["purl"] for item in locked_components}
     assert set(review_components) == set(sbom_components)
     for purl, item in review_components.items():
         assert sbom_components[purl]["licenses"] == [{"expression": item["license"]}]
@@ -243,7 +245,7 @@ def test_exact_mpl_build_test_identity_is_reviewed():
         "test-only",
         ecosystem="pypi",
         name="certifi",
-        version="2026.7.22",
+        version="2026.11.20",
     ) == "reviewed-external-build-test-only"
     assert LICENSE_REVIEW.review_status(
         "MPL-2.0",

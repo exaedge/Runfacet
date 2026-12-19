@@ -191,6 +191,25 @@ def test_fsevents_stays_unverified_if_evidence_conflicts_or_version_changes(
     assert exc.value.unverified == [("npm", "fsevents", version, reason)]
 
 
+def test_wasm_tslib_is_not_the_bundled_browser_runtime(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    (tmp_path / "SBOM.cdx.json").write_text(json.dumps({
+        "components": [
+            component("tslib", "2.3.0", "pnpm-lock.yaml"),
+            component("tslib", "2.9.1", "pnpm-lock.yaml"),
+        ]
+    }))
+    monkeypatch.setattr(LICENSE_REVIEW, "ROOT", tmp_path)
+    monkeypatch.setattr(LICENSE_REVIEW, "installed_python", lambda: {})
+    monkeypatch.setattr(LICENSE_REVIEW, "installed_javascript", lambda: ({("tslib", "2.3.0"): "0BSD"}, None))
+
+    entries = {entry["version"]: entry for entry in LICENSE_REVIEW.build()["components"]}
+    assert entries["2.3.0"]["scope"] == "bundled-runtime"
+    assert entries["2.9.1"]["scope"] == "build-or-test-only"
+    assert entries["2.9.1"]["evidence"] == "upstream-package-metadata"
+
+
 def run_verifier(
     tmp_path: Path,
     *,
