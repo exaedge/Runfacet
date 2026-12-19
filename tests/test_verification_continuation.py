@@ -149,6 +149,67 @@ def test_complete_inventory_still_writes_a_complete_review(
     assert {item["name"] for item in document["components"]} == {"fastapi", "example-package"}
 
 
+@pytest.mark.parametrize("installed", [False, True])
+def test_optional_fsevents_has_identical_review_on_linux_and_macos(
+    installed: bool, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    (tmp_path / "SBOM.cdx.json").write_text(json.dumps({
+        "components": [component("fsevents", "2.3.3", "pnpm-lock.yaml")]
+    }))
+    monkeypatch.setattr(LICENSE_REVIEW, "ROOT", tmp_path)
+    monkeypatch.setattr(LICENSE_REVIEW, "installed_python", lambda: {})
+    metadata = {("fsevents", "2.3.3"): "MIT"} if installed else {}
+    monkeypatch.setattr(LICENSE_REVIEW, "installed_javascript", lambda: (metadata, None))
+
+    entry, = LICENSE_REVIEW.build()["components"]
+    assert entry["license"] == "MIT"
+    assert entry["evidence"] == "upstream-package-metadata"
+    assert entry["source"] == "https://registry.npmjs.org/fsevents/2.3.3"
+    assert entry["scope"] == "build-or-test-only"
+
+
+@pytest.mark.parametrize(
+    ("version", "metadata", "reason"),
+    [
+        ("2.3.3", {("fsevents", "2.3.3"): "UNKNOWN"}, "installed license disagrees with upstream metadata"),
+        ("2.3.4", {}, "JavaScript license metadata unavailable"),
+    ],
+)
+def test_fsevents_stays_unverified_if_evidence_conflicts_or_version_changes(
+    version: str, metadata: dict[tuple[str, str], str], reason: str,
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+):
+    (tmp_path / "SBOM.cdx.json").write_text(json.dumps({
+        "components": [component("fsevents", version, "pnpm-lock.yaml")]
+    }))
+    monkeypatch.setattr(LICENSE_REVIEW, "ROOT", tmp_path)
+    monkeypatch.setattr(LICENSE_REVIEW, "installed_python", lambda: {})
+    monkeypatch.setattr(LICENSE_REVIEW, "installed_javascript", lambda: (metadata, None))
+
+    with pytest.raises(LICENSE_REVIEW.IncompleteLicenseReview) as exc:
+        LICENSE_REVIEW.build()
+    assert exc.value.unverified == [("npm", "fsevents", version, reason)]
+
+
+def test_wasm_tslib_is_not_the_bundled_browser_runtime(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    (tmp_path / "SBOM.cdx.json").write_text(json.dumps({
+        "components": [
+            component("tslib", "2.3.0", "pnpm-lock.yaml"),
+            component("tslib", "2.9.1", "pnpm-lock.yaml"),
+        ]
+    }))
+    monkeypatch.setattr(LICENSE_REVIEW, "ROOT", tmp_path)
+    monkeypatch.setattr(LICENSE_REVIEW, "installed_python", lambda: {})
+    monkeypatch.setattr(LICENSE_REVIEW, "installed_javascript", lambda: ({("tslib", "2.3.0"): "0BSD"}, None))
+
+    entries = {entry["version"]: entry for entry in LICENSE_REVIEW.build()["components"]}
+    assert entries["2.3.0"]["scope"] == "bundled-runtime"
+    assert entries["2.9.1"]["scope"] == "build-or-test-only"
+    assert entries["2.9.1"]["evidence"] == "upstream-package-metadata"
+
+
 def run_verifier(
     tmp_path: Path,
     *,

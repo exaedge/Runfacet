@@ -496,6 +496,84 @@
       "version": "7.29.8"
     },
     {
+      "bom-ref": "pkg:npm/%40emnapi/core@2.0.0-beta.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@emnapi/core",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40emnapi/core@2.0.0-beta.2",
+      "type": "library",
+      "version": "2.0.0-beta.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40emnapi/runtime@2.0.0-beta.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@emnapi/runtime",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40emnapi/runtime@2.0.0-beta.2",
+      "type": "library",
+      "version": "2.0.0-beta.2"
+    },
+    {
+      "bom-ref": "pkg:npm/%40emnapi/wasi-threads@2.2.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@emnapi/wasi-threads",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40emnapi/wasi-threads@2.2.0",
+      "type": "library",
+      "version": "2.2.0"
+    },
+    {
       "bom-ref": "pkg:npm/%40esbuild/aix-ppc64@0.28.2",
       "licenses": [
         {
@@ -1302,7 +1380,33 @@
       "version": "0.3.31"
     },
     {
-      "bom-ref": "pkg:npm/%40oxc-project/types@0.149.0",
+      "bom-ref": "pkg:npm/%40napi-rs/wasm-runtime@1.2.6",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@napi-rs/wasm-runtime",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40napi-rs/wasm-runtime@1.2.6",
+      "type": "library",
+      "version": "1.2.6"
+    },
+    {
+      "bom-ref": "pkg:npm/%40oxc-project/types@0.156.0",
       "licenses": [
         {
           "expression": "MIT"
@@ -1323,12 +1427,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40oxc-project/types@0.149.0",
+      "purl": "pkg:npm/%40oxc-project/types@0.156.0",
       "type": "library",
-      "version": "0.149.0"
+      "version": "0.156.0"
     },
     {
-      "bom-ref": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.2.8",
+      "bom-ref": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.2.19",
       "licenses": [
         {
           "expression": "MIT"
@@ -1349,12 +1453,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.2.8",
+      "purl": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.2.19",
       "type": "library",
-      "version": "1.2.8"
+      "version": "1.2.19"
     },
     {
-      "bom-ref": "pkg:npm/%40rolldown/binding-android-arm64@1.2.8",
+      "bom-ref": "pkg:npm/%40rolldown/binding-android-arm64@1.2.19",
       "licenses": [
         {
           "expression": "MIT"
@@ -1375,12 +1479,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40rolldown/binding-android-arm64@1.2.8",
+      "purl": "pkg:npm/%40rolldown/binding-android-arm64@1.2.19",
       "type": "library",
-      "version": "1.2.8"
+      "version": "1.2.19"
     },
     {
-      "bom-ref": "pkg:npm/%40rolldown/binding-darwin-arm64@1.2.8",
+      "bom-ref": "pkg:npm/%40rolldown/binding-darwin-arm64@1.2.19",
       "licenses": [
         {
           "expression": "MIT"
@@ -1401,12 +1505,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40rolldown/binding-darwin-arm64@1.2.8",
+      "purl": "pkg:npm/%40rolldown/binding-darwin-arm64@1.2.19",
       "type": "library",
-      "version": "1.2.8"
+      "version": "1.2.19"
     },
     {
-      "bom-ref": "pkg:npm/%40rolldown/binding-darwin-x64@1.2.8",
+      "bom-ref": "pkg:npm/%40rolldown/binding-darwin-x64@1.2.19",
       "licenses": [
         {
           "expression": "MIT"
@@ -1427,12 +1531,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40rolldown/binding-darwin-x64@1.2.8",
+      "purl": "pkg:npm/%40rolldown/binding-darwin-x64@1.2.19",
       "type": "library",
-      "version": "1.2.8"
+      "version": "1.2.19"
     },
     {
-      "bom-ref": "pkg:npm/%40rolldown/binding-freebsd-x64@1.2.8",
+      "bom-ref": "pkg:npm/%40rolldown/binding-freebsd-x64@1.2.19",
       "licenses": [
         {
           "expression": "MIT"
@@ -1453,12 +1557,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40rolldown/binding-freebsd-x64@1.2.8",
+      "purl": "pkg:npm/%40rolldown/binding-freebsd-x64@1.2.19",
       "type": "library",
-      "version": "1.2.8"
+      "version": "1.2.19"
     },
     {
-      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.2.8",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.2.19",
       "licenses": [
         {
           "expression": "MIT"
@@ -1479,12 +1583,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.2.8",
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.2.19",
       "type": "library",
-      "version": "1.2.8"
+      "version": "1.2.19"
     },
     {
-      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.2.8",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.2.19",
       "licenses": [
         {
           "expression": "MIT"
@@ -1505,12 +1609,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.2.8",
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.2.19",
       "type": "library",
-      "version": "1.2.8"
+      "version": "1.2.19"
     },
     {
-      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.2.8",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.2.19",
       "licenses": [
         {
           "expression": "MIT"
@@ -1531,12 +1635,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.2.8",
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.2.19",
       "type": "library",
-      "version": "1.2.8"
+      "version": "1.2.19"
     },
     {
-      "bom-ref": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.2.8",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.2.19",
       "licenses": [
         {
           "expression": "MIT"
@@ -1557,12 +1661,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.2.8",
+      "purl": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.2.19",
       "type": "library",
-      "version": "1.2.8"
+      "version": "1.2.19"
     },
     {
-      "bom-ref": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.2.8",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.2.19",
       "licenses": [
         {
           "expression": "MIT"
@@ -1583,12 +1687,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.2.8",
+      "purl": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.2.19",
       "type": "library",
-      "version": "1.2.8"
+      "version": "1.2.19"
     },
     {
-      "bom-ref": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.2.8",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.2.19",
       "licenses": [
         {
           "expression": "MIT"
@@ -1609,12 +1713,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.2.8",
+      "purl": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.2.19",
       "type": "library",
-      "version": "1.2.8"
+      "version": "1.2.19"
     },
     {
-      "bom-ref": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.2.8",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.2.19",
       "licenses": [
         {
           "expression": "MIT"
@@ -1635,12 +1739,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.2.8",
+      "purl": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.2.19",
       "type": "library",
-      "version": "1.2.8"
+      "version": "1.2.19"
     },
     {
-      "bom-ref": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.2.8",
+      "bom-ref": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.2.19",
       "licenses": [
         {
           "expression": "MIT"
@@ -1661,12 +1765,38 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.2.8",
+      "purl": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.2.19",
       "type": "library",
-      "version": "1.2.8"
+      "version": "1.2.19"
     },
     {
-      "bom-ref": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.2.8",
+      "bom-ref": "pkg:npm/%40rolldown/binding-wasm32-wasi@1.2.19",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@rolldown/binding-wasm32-wasi",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-wasm32-wasi@1.2.19",
+      "type": "library",
+      "version": "1.2.19"
+    },
+    {
+      "bom-ref": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.2.19",
       "licenses": [
         {
           "expression": "MIT"
@@ -1687,12 +1817,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.2.8",
+      "purl": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.2.19",
       "type": "library",
-      "version": "1.2.8"
+      "version": "1.2.19"
     },
     {
-      "bom-ref": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.2.8",
+      "bom-ref": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.2.19",
       "licenses": [
         {
           "expression": "MIT"
@@ -1713,9 +1843,9 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.2.8",
+      "purl": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.2.19",
       "type": "library",
-      "version": "1.2.8"
+      "version": "1.2.19"
     },
     {
       "bom-ref": "pkg:npm/%40rolldown/pluginutils@1.0.0-rc.3",
@@ -1744,7 +1874,7 @@
       "version": "1.0.0-rc.3"
     },
     {
-      "bom-ref": "pkg:npm/%40rolldown/pluginutils@1.0.1",
+      "bom-ref": "pkg:npm/%40rolldown/pluginutils@1.1.2",
       "licenses": [
         {
           "expression": "MIT"
@@ -1765,9 +1895,9 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40rolldown/pluginutils@1.0.1",
+      "purl": "pkg:npm/%40rolldown/pluginutils@1.1.2",
       "type": "library",
-      "version": "1.0.1"
+      "version": "1.1.2"
     },
     {
       "bom-ref": "pkg:npm/%40standard-schema/spec@1.1.0",
@@ -2186,6 +2316,32 @@
       "version": "4.3.3"
     },
     {
+      "bom-ref": "pkg:npm/%40tybys/wasm-util@0.10.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "@tybys/wasm-util",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/%40tybys/wasm-util@0.10.5",
+      "type": "library",
+      "version": "0.10.5"
+    },
+    {
       "bom-ref": "pkg:npm/%40types/babel__core@7.20.5",
       "licenses": [
         {
@@ -2342,7 +2498,7 @@
       "version": "4.0.2"
     },
     {
-      "bom-ref": "pkg:npm/%40types/estree@1.0.9",
+      "bom-ref": "pkg:npm/%40types/estree@1.0.11",
       "licenses": [
         {
           "expression": "MIT"
@@ -2363,9 +2519,9 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40types/estree@1.0.9",
+      "purl": "pkg:npm/%40types/estree@1.0.11",
       "type": "library",
-      "version": "1.0.9"
+      "version": "1.0.11"
     },
     {
       "bom-ref": "pkg:npm/%40types/react-dom@19.3.0",
@@ -2446,7 +2602,7 @@
       "version": "5.2.0"
     },
     {
-      "bom-ref": "pkg:npm/%40vitest/expect@4.1.11",
+      "bom-ref": "pkg:npm/%40vitest/expect@4.1.12",
       "licenses": [
         {
           "expression": "MIT"
@@ -2467,12 +2623,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40vitest/expect@4.1.11",
+      "purl": "pkg:npm/%40vitest/expect@4.1.12",
       "type": "library",
-      "version": "4.1.11"
+      "version": "4.1.12"
     },
     {
-      "bom-ref": "pkg:npm/%40vitest/mocker@4.1.11",
+      "bom-ref": "pkg:npm/%40vitest/mocker@4.1.12",
       "licenses": [
         {
           "expression": "MIT"
@@ -2493,12 +2649,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40vitest/mocker@4.1.11",
+      "purl": "pkg:npm/%40vitest/mocker@4.1.12",
       "type": "library",
-      "version": "4.1.11"
+      "version": "4.1.12"
     },
     {
-      "bom-ref": "pkg:npm/%40vitest/pretty-format@4.1.11",
+      "bom-ref": "pkg:npm/%40vitest/pretty-format@4.1.12",
       "licenses": [
         {
           "expression": "MIT"
@@ -2519,12 +2675,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40vitest/pretty-format@4.1.11",
+      "purl": "pkg:npm/%40vitest/pretty-format@4.1.12",
       "type": "library",
-      "version": "4.1.11"
+      "version": "4.1.12"
     },
     {
-      "bom-ref": "pkg:npm/%40vitest/runner@4.1.11",
+      "bom-ref": "pkg:npm/%40vitest/runner@4.1.12",
       "licenses": [
         {
           "expression": "MIT"
@@ -2545,12 +2701,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40vitest/runner@4.1.11",
+      "purl": "pkg:npm/%40vitest/runner@4.1.12",
       "type": "library",
-      "version": "4.1.11"
+      "version": "4.1.12"
     },
     {
-      "bom-ref": "pkg:npm/%40vitest/snapshot@4.1.11",
+      "bom-ref": "pkg:npm/%40vitest/snapshot@4.1.12",
       "licenses": [
         {
           "expression": "MIT"
@@ -2571,12 +2727,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40vitest/snapshot@4.1.11",
+      "purl": "pkg:npm/%40vitest/snapshot@4.1.12",
       "type": "library",
-      "version": "4.1.11"
+      "version": "4.1.12"
     },
     {
-      "bom-ref": "pkg:npm/%40vitest/spy@4.1.11",
+      "bom-ref": "pkg:npm/%40vitest/spy@4.1.12",
       "licenses": [
         {
           "expression": "MIT"
@@ -2597,12 +2753,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40vitest/spy@4.1.11",
+      "purl": "pkg:npm/%40vitest/spy@4.1.12",
       "type": "library",
-      "version": "4.1.11"
+      "version": "4.1.12"
     },
     {
-      "bom-ref": "pkg:npm/%40vitest/utils@4.1.11",
+      "bom-ref": "pkg:npm/%40vitest/utils@4.1.12",
       "licenses": [
         {
           "expression": "MIT"
@@ -2623,9 +2779,9 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/%40vitest/utils@4.1.11",
+      "purl": "pkg:npm/%40vitest/utils@4.1.12",
       "type": "library",
-      "version": "4.1.11"
+      "version": "4.1.12"
     },
     {
       "bom-ref": "pkg:npm/assertion-error@2.0.1",
@@ -2732,7 +2888,7 @@
       "version": "1.0.30001810"
     },
     {
-      "bom-ref": "pkg:npm/chai@6.2.2",
+      "bom-ref": "pkg:npm/chai@6.3.0",
       "licenses": [
         {
           "expression": "MIT"
@@ -2753,9 +2909,9 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/chai@6.2.2",
+      "purl": "pkg:npm/chai@6.3.0",
       "type": "library",
-      "version": "6.2.2"
+      "version": "6.3.0"
     },
     {
       "bom-ref": "pkg:npm/convert-source-map@2.0.0",
@@ -3980,7 +4136,7 @@
       "version": "2.1.3"
     },
     {
-      "bom-ref": "pkg:npm/nanoid@3.3.19",
+      "bom-ref": "pkg:npm/nanoid@3.3.20",
       "licenses": [
         {
           "expression": "MIT"
@@ -4001,9 +4157,9 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/nanoid@3.3.19",
+      "purl": "pkg:npm/nanoid@3.3.20",
       "type": "library",
-      "version": "3.3.19"
+      "version": "3.3.20"
     },
     {
       "bom-ref": "pkg:npm/node-releases@2.0.55",
@@ -4136,7 +4292,7 @@
       "version": "4.0.7"
     },
     {
-      "bom-ref": "pkg:npm/postcss@8.5.28",
+      "bom-ref": "pkg:npm/postcss@8.5.35",
       "licenses": [
         {
           "expression": "MIT"
@@ -4157,9 +4313,9 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/postcss@8.5.28",
+      "purl": "pkg:npm/postcss@8.5.35",
       "type": "library",
-      "version": "8.5.28"
+      "version": "8.5.35"
     },
     {
       "bom-ref": "pkg:npm/react-dom@19.3.0",
@@ -4240,7 +4396,7 @@
       "version": "19.3.0"
     },
     {
-      "bom-ref": "pkg:npm/rolldown@1.2.8",
+      "bom-ref": "pkg:npm/rolldown@1.2.19",
       "licenses": [
         {
           "expression": "MIT"
@@ -4261,9 +4417,9 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/rolldown@1.2.8",
+      "purl": "pkg:npm/rolldown@1.2.19",
       "type": "library",
-      "version": "1.2.8"
+      "version": "1.2.19"
     },
     {
       "bom-ref": "pkg:npm/scheduler@0.28.0",
@@ -4292,7 +4448,7 @@
       "version": "0.28.0"
     },
     {
-      "bom-ref": "pkg:npm/semver@6.3.1",
+      "bom-ref": "pkg:npm/semver@6.3.2",
       "licenses": [
         {
           "expression": "ISC"
@@ -4313,9 +4469,9 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/semver@6.3.1",
+      "purl": "pkg:npm/semver@6.3.2",
       "type": "library",
-      "version": "6.3.1"
+      "version": "6.3.2"
     },
     {
       "bom-ref": "pkg:npm/siginfo@2.0.0",
@@ -4344,7 +4500,7 @@
       "version": "2.0.0"
     },
     {
-      "bom-ref": "pkg:npm/source-map-js@1.2.1",
+      "bom-ref": "pkg:npm/source-map-js@1.3.0",
       "licenses": [
         {
           "expression": "BSD-3-Clause"
@@ -4365,9 +4521,9 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/source-map-js@1.2.1",
+      "purl": "pkg:npm/source-map-js@1.3.0",
       "type": "library",
-      "version": "1.2.1"
+      "version": "1.3.0"
     },
     {
       "bom-ref": "pkg:npm/stackback@0.0.2",
@@ -4396,7 +4552,7 @@
       "version": "0.0.2"
     },
     {
-      "bom-ref": "pkg:npm/std-env@4.2.0",
+      "bom-ref": "pkg:npm/std-env@4.3.0",
       "licenses": [
         {
           "expression": "MIT"
@@ -4417,9 +4573,9 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/std-env@4.2.0",
+      "purl": "pkg:npm/std-env@4.3.0",
       "type": "library",
-      "version": "4.2.0"
+      "version": "4.3.0"
     },
     {
       "bom-ref": "pkg:npm/tailwindcss@4.3.3",
@@ -4500,7 +4656,7 @@
       "version": "2.9.0"
     },
     {
-      "bom-ref": "pkg:npm/tinyexec@1.3.1",
+      "bom-ref": "pkg:npm/tinyexec@1.5.1",
       "licenses": [
         {
           "expression": "MIT"
@@ -4521,9 +4677,9 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/tinyexec@1.3.1",
+      "purl": "pkg:npm/tinyexec@1.5.1",
       "type": "library",
-      "version": "1.3.1"
+      "version": "1.5.1"
     },
     {
       "bom-ref": "pkg:npm/tinyglobby@0.2.17",
@@ -4552,7 +4708,7 @@
       "version": "0.2.17"
     },
     {
-      "bom-ref": "pkg:npm/tinyrainbow@3.1.1",
+      "bom-ref": "pkg:npm/tinyrainbow@3.2.1",
       "licenses": [
         {
           "expression": "MIT"
@@ -4573,9 +4729,9 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/tinyrainbow@3.1.1",
+      "purl": "pkg:npm/tinyrainbow@3.2.1",
       "type": "library",
-      "version": "3.1.1"
+      "version": "3.2.1"
     },
     {
       "bom-ref": "pkg:npm/tslib@2.3.0",
@@ -4602,6 +4758,32 @@
       "purl": "pkg:npm/tslib@2.3.0",
       "type": "library",
       "version": "2.3.0"
+    },
+    {
+      "bom-ref": "pkg:npm/tslib@2.9.1",
+      "licenses": [
+        {
+          "expression": "0BSD"
+        }
+      ],
+      "name": "tslib",
+      "properties": [
+        {
+          "name": "agent-usage-insights:lockfile",
+          "value": "pnpm-lock.yaml"
+        },
+        {
+          "name": "agent-usage-insights:scope",
+          "value": "build-or-test-only"
+        },
+        {
+          "name": "agent-usage-insights:license-review-status",
+          "value": "reviewed"
+        }
+      ],
+      "purl": "pkg:npm/tslib@2.9.1",
+      "type": "library",
+      "version": "2.9.1"
     },
     {
       "bom-ref": "pkg:npm/typescript@5.9.3",
@@ -4656,7 +4838,7 @@
       "version": "1.3.3"
     },
     {
-      "bom-ref": "pkg:npm/vite@8.3.0",
+      "bom-ref": "pkg:npm/vite@8.3.7",
       "licenses": [
         {
           "expression": "MIT"
@@ -4677,12 +4859,12 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/vite@8.3.0",
+      "purl": "pkg:npm/vite@8.3.7",
       "type": "library",
-      "version": "8.3.0"
+      "version": "8.3.7"
     },
     {
-      "bom-ref": "pkg:npm/vitest@4.1.11",
+      "bom-ref": "pkg:npm/vitest@4.1.12",
       "licenses": [
         {
           "expression": "MIT"
@@ -4703,9 +4885,9 @@
           "value": "reviewed"
         }
       ],
-      "purl": "pkg:npm/vitest@4.1.11",
+      "purl": "pkg:npm/vitest@4.1.12",
       "type": "library",
-      "version": "4.1.11"
+      "version": "4.1.12"
     },
     {
       "bom-ref": "pkg:npm/why-is-node-running@2.3.0",
@@ -4864,7 +5046,7 @@
       "version": "4.15.1"
     },
     {
-      "bom-ref": "pkg:pypi/certifi@2026.7.22",
+      "bom-ref": "pkg:pypi/certifi@2026.11.20",
       "licenses": [
         {
           "expression": "MPL-2.0"
@@ -4885,9 +5067,9 @@
           "value": "reviewed-external-build-test-only"
         }
       ],
-      "purl": "pkg:pypi/certifi@2026.7.22",
+      "purl": "pkg:pypi/certifi@2026.11.20",
       "type": "library",
-      "version": "2026.7.22"
+      "version": "2026.11.20"
     },
     {
       "bom-ref": "pkg:pypi/click@8.5.0",
@@ -5376,11 +5558,11 @@
     "properties": [
       {
         "name": "agent-usage-insights:uv-lock-sha256",
-        "value": "3ec1bdd665661a0f2b1fb8e0ab9b59e4eedc0ee94f7bff397d8a157e62c6ea92"
+        "value": "68040076187f756350723d1b32b54304190223c02b9882345f92cb2dbaf5fd4e"
       },
       {
         "name": "agent-usage-insights:pnpm-lock-sha256",
-        "value": "c367d69d4d81a5407dbf1badcb877c8a8b474693f0fd2cd5d2f042a7feaa4789"
+        "value": "76592c9e7d13cb899a135d30b23a06b280a67204ede986071f6170240e34e6e3"
       },
       {
         "name": "agent-usage-insights:scope",
@@ -5388,7 +5570,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:640a4f80-dc8a-5a05-ae02-1cb257b458de",
+  "serialNumber": "urn:uuid:e13e47f5-7016-5390-83f0-88db09f5937d",
   "specVersion": "1.5",
   "version": 1
 }

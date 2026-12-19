@@ -31,6 +31,18 @@ OPTIONAL_JAVASCRIPT_FAMILIES = (
     (re.compile(r"^@tailwindcss/oxide-"), "MIT", "https://github.com/tailwindlabs/tailwindcss"),
     (re.compile(r"^lightningcss-"), "MPL-2.0", "https://github.com/parcel-bundler/lightningcss"),
 )
+# Exact upstream metadata for a platform-specific optional dependency.
+# Use the same evidence on every host so the generated review is reproducible.
+JAVASCRIPT_FALLBACK = {
+    ("fsevents", "2.3.3"): ("MIT", "https://registry.npmjs.org/fsevents/2.3.3"),
+    # Rolldown’s optional WASM backend is absent on native platforms.
+    ("@emnapi/core", "2.0.0-beta.2"): ("MIT", "https://registry.npmjs.org/@emnapi/core/2.0.0-beta.2"),
+    ("@emnapi/runtime", "2.0.0-beta.2"): ("MIT", "https://registry.npmjs.org/@emnapi/runtime/2.0.0-beta.2"),
+    ("@emnapi/wasi-threads", "2.2.0"): ("MIT", "https://registry.npmjs.org/@emnapi/wasi-threads/2.2.0"),
+    ("@napi-rs/wasm-runtime", "1.2.6"): ("MIT", "https://registry.npmjs.org/@napi-rs/wasm-runtime/1.2.6"),
+    ("@tybys/wasm-util", "0.10.5"): ("MIT", "https://registry.npmjs.org/@tybys/wasm-util/0.10.5"),
+    ("tslib", "2.9.1"): ("0BSD", "https://registry.npmjs.org/tslib/2.9.1"),
+}
 PYTHON_FALLBACK = {
     ("colorama", "0.4.6"): ("BSD-3-Clause", "https://pypi.org/project/colorama/0.4.6/"),
 }
@@ -46,7 +58,7 @@ PERMISSIVE_SPDX = {
 }
 ATTRIBUTION_BUILD_ONLY = {"CC-BY-4.0"}
 REVIEWED_EXTERNAL_BUILD_TEST_ONLY = {
-    ("pypi", "certifi", "2026.7.22", "test-only", "MPL-2.0"),
+    ("pypi", "certifi", "2026.11.20", "test-only", "MPL-2.0"),
     *{
         ("npm", name, version, "build-or-test-only", "MPL-2.0")
         for name in {
@@ -151,9 +163,12 @@ def optional_javascript_license(name: str) -> tuple[str, str] | None:
     return None
 
 
-def scope_for(ecosystem: str, name: str) -> str:
+def scope_for(ecosystem: str, name: str, version: str) -> str:
     if ecosystem == "pypi":
         return "runtime-install-dependency" if name in PYTHON_RUNTIME else "test-only"
+    # This separate tslib version is used exclusively by the WASM build backend.
+    if (name, version) == ("tslib", "2.9.1"):
+        return "build-or-test-only"
     return "bundled-runtime" if name in BUNDLED_JAVASCRIPT else "build-or-test-only"
 
 
@@ -237,6 +252,12 @@ def build() -> dict[str, object]:
             if family is not None:
                 expression, source = family
                 evidence = "upstream-family-package-metadata"
+            elif key in JAVASCRIPT_FALLBACK:
+                expression, source = JAVASCRIPT_FALLBACK[key]
+                if key in javascript_metadata and javascript_metadata[key] != expression:
+                    unverified.append((ecosystem, name, version, "installed license disagrees with upstream metadata"))
+                    continue
+                evidence = "upstream-package-metadata"
             elif key in javascript_metadata:
                 expression = javascript_metadata[key]
                 source = f"https://registry.npmjs.org/{quote(name, safe='')}/{quote(version)}"
@@ -249,7 +270,7 @@ def build() -> dict[str, object]:
                 continue
             normalized_name = name
 
-        scope = scope_for(ecosystem, normalized_name)
+        scope = scope_for(ecosystem, normalized_name, version)
         components.append(
             {
                 "purl": component["purl"],
