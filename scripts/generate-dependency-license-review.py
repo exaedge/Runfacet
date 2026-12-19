@@ -31,6 +31,11 @@ OPTIONAL_JAVASCRIPT_FAMILIES = (
     (re.compile(r"^@tailwindcss/oxide-"), "MIT", "https://github.com/tailwindlabs/tailwindcss"),
     (re.compile(r"^lightningcss-"), "MPL-2.0", "https://github.com/parcel-bundler/lightningcss"),
 )
+# Exact upstream metadata for a platform-specific optional dependency.
+# Use the same evidence on every host so the generated review is reproducible.
+JAVASCRIPT_FALLBACK = {
+    ("fsevents", "2.3.3"): ("MIT", "https://registry.npmjs.org/fsevents/2.3.3"),
+}
 PYTHON_FALLBACK = {
     ("colorama", "0.4.6"): ("BSD-3-Clause", "https://pypi.org/project/colorama/0.4.6/"),
 }
@@ -237,6 +242,12 @@ def build() -> dict[str, object]:
             if family is not None:
                 expression, source = family
                 evidence = "upstream-family-package-metadata"
+            elif key in JAVASCRIPT_FALLBACK:
+                expression, source = JAVASCRIPT_FALLBACK[key]
+                if key in javascript_metadata and javascript_metadata[key] != expression:
+                    unverified.append((ecosystem, name, version, "installed license disagrees with upstream metadata"))
+                    continue
+                evidence = "upstream-package-metadata"
             elif key in javascript_metadata:
                 expression = javascript_metadata[key]
                 source = f"https://registry.npmjs.org/{quote(name, safe='')}/{quote(version)}"

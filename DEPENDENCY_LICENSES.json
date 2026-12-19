@@ -1430,7 +1430,7 @@
     },
     {
       "ecosystem": "npm",
-      "evidence": "installed-package-metadata",
+      "evidence": "upstream-package-metadata",
       "license": "MIT",
       "name": "fsevents",
       "notice_disposition": "not-distributed",
