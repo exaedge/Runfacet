@@ -2,9 +2,7 @@
 
 [Back to Runfacet](../README.md) · [日本語](SETUP.ja.md)
 
-Runfacet works with a local Codex installation. The native Mac app provides
-menu-bar access and Codex allowance history. A local Web dashboard is also
-available as a companion interface. Both can read the same compatible Hook capture.
+Switch between [Claude Code (preview)](#claude-code) and [Codex](#connect-codex) on Mac or in the local Web dashboard.
 
 ## Mac app
 
@@ -21,7 +19,7 @@ available as a companion interface. Both can read the same compatible Hook captu
 ### Requirements
 
 - An Apple silicon Mac running macOS 15 or later.
-- Codex in the ChatGPT desktop app or Codex CLI with support for the `PostModelRequest` hook.
+- For Codex only, use Codex in the ChatGPT desktop app or Codex CLI with support for the `PostModelRequest` hook.
   Complete Codex's initial setup and sign in before connecting Runfacet.
 
 The Mac release includes its Python interpreter and local usage helpers. To
@@ -33,7 +31,7 @@ build from source, see the [developer guide](development/README.md#build-from-so
 2. In Terminal, from a directory containing the downloaded ZIP and its matching checksum, run `shasum -a 256 -c Runfacet-*-macos-arm64.zip.sha256`. Confirm that the result is `OK`.
 3. Double-click the ZIP to extract `Runfacet.app`, then drag it to Applications in Finder.
 4. Open Runfacet from Applications. Its icon appears in the macOS menu bar. The app bundles Python, so a separate Python installation, Xcode, and Node.js are unnecessary.
-5. Continue with [Connect Codex](#connect-codex).
+5. Continue with [Claude Code](#claude-code) or [Connect Codex](#connect-codex).
 
 The Mac release uses an ad hoc code signature required for native Apple silicon executables. It has no Developer ID signature or Apple notarization. If macOS refuses the first launch, verify the origin and checksum, then consult Apple's [instructions for opening an unnotarized app](https://support.apple.com/en-us/102445). On a trusted download, you can approve the individual app in System Settings → Privacy & Security after attempting to open it. Managed Macs may prohibit this. Do not change global Gatekeeper settings.
 
@@ -58,20 +56,45 @@ If a Runfacet hook is already registered manually, review the existing
 configuration before attempting to add a second one. The managed setup
 preserves other Codex hooks.
 
+<a name="claude-code"></a>
+
+### Claude Code (preview)
+
+Select Claude Code in the full Mac dashboard or the Web dashboard. No Codex hook is required. After using Claude Code, refresh to read local session logs under `~/.claude/projects`. Usage without a known account or workspace appears under Unassigned.
+
+The log format is unofficial. Changes to Claude Code can leave some metrics unavailable.
+
 ### Usage limits and Activity
 
 In Full View, open Activity. Codex Usage Limits uses a supported local Codex
 CLI with an existing ChatGPT sign-in. If the allowance data is unavailable,
 install or update the Codex CLI, sign in, and use Refresh.
 
-Use Enable 15-minute history to record allowance readings in the background.
+Before choosing Enable 15-minute history, note that Runfacet registers a
+background task for your macOS user. At registration and every 15 minutes,
+it uses your signed-in Codex CLI to read allowance information and saves
+observations locally in `Runfacet/Codex Usage Limits` under your Application
+Support folder. It can run while the Runfacet window and app are closed.
 If macOS requests approval, open Login Items in System Settings and allow
-Runfacet's background recording. The history records available readings over
-time; there may be gaps when collection cannot run. The weekly chart retains
+Runfacet's background recording. The service is identified internally as
+`ai.exaedge.runfacet.usage-limit-history.v4`; macOS may show the app or its
+signing identity. If approval is declined, automatic history recording cannot
+run; use Refresh in Runfacet to check current allowance when Codex is available.
+Select Stop recording in Activity to unregister the task and stop future
+background observations. Previously recorded history is kept.
+
+History may contain gaps when collection cannot run. The weekly chart retains
 history when a plan changes within the same account and workspace, and marks
-the first detected change. Select Stop recording to turn off background
-history. The history feature depends on macOS accepting the app's signing
-identity and background registration.
+the first detected change. Background recording depends on macOS accepting the
+app's signing identity and registration.
+
+Runfacet also starts a bundled Python helper when it needs to read or process
+local usage data or record Codex Hook events. It may appear as `python3.13`
+or `Runfacet Helper` in Activity Monitor, depending on the build. The helper
+is supplied with Runfacet; closing the app does not disconnect an already
+registered and trusted Codex Hook. To stop new Hook recordings, use Disconnect
+Codex under Settings → Data & Privacy (or remove only the Runfacet entry if
+configured manually).
 
 Compact refresh is set to one minute by default and can be changed by
 right-clicking Refresh. Full View provides additional period, interval and
@@ -222,6 +245,37 @@ to keep data and settings when offered by Prepare to Uninstall.
 - Codex Hook can reload retained capture data (up to 72 hours and 50,000 attempts). It cannot recreate requests that were never captured or have been deleted.
 - Session logs can be read again if the original local files remain available and their format is supported. The recent view covers up to 72 hours.
 - Usage-limit history depends on previously recorded samples. It cannot reconstruct historical allowance readings from Codex on demand.
+
+### Back up and restore the Mac data folder
+
+Keep `~/Library/Application Support/Runfacet` as a single folder. It contains
+Runfacet-managed usage, local pricing and connection files, and usage-limit
+history, when present. A normal update or uninstall with data retained leaves
+this folder in place.
+
+Before uninstalling, stop usage-limit recording in Activity. Use Prepare to
+Uninstall if available and keep saved usage and settings; for manual setup,
+remove only the Runfacet recording hook. Quit Runfacet, then copy the
+entire `Runfacet` folder to a private backup location. Keep any manually
+configured external capture, pricing file, or original Codex Session logs
+separately at their configured locations. The Runfacet folder does not
+contain all macOS app preferences or the original Codex chats.
+
+To restore a backup on the same macOS user account:
+
+1. Stop any Runfacet usage-limit recording and quit Runfacet.
+2. In Finder, choose Go → Go to Folder and enter
+   `~/Library/Application Support/`. Copy the saved `Runfacet` folder back
+   to this location, preserving its directory structure and file permissions.
+   If a Runfacet folder already exists with newer data, save it separately
+   before replacing anything. Avoid merging individual database or history files.
+3. Reinstall Runfacet at its original location, open it, reconnect Codex if
+   necessary and review Hook trust in Codex. Enable usage-limit recording if
+   desired and check that the next sample is recorded.
+
+The managed data includes absolute path references, so this procedure is for
+restoring to the same account and location. Transfer to a different macOS
+user or computer requires separate configuration and validation.
 
 ## Managing local data
 

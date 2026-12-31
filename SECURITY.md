@@ -6,9 +6,9 @@ Runfacet is a local, single-user application. It is not designed for LAN or inte
 
 - The Web server listens only on `127.0.0.1`.
 - Do not place it behind a reverse proxy or expose it through a tunnel.
-- Source Codex logs are read-only.
+- Source Codex and Claude Code logs are read-only.
 - The application stores normalized usage metadata, not conversation content.
-- Ordinary usage collection and analysis are local. The optional Codex usage-limit feature may communicate with OpenAI through the locally signed-in Codex CLI.
+- Ordinary usage collection and analysis are local. The optional Codex usage-limit feature may communicate with OpenAI through the locally signed-in Codex CLI. The Mac app contacts GitHub when you check for pricing catalog updates. Automatic checks are off by default.
 - The Web update-check endpoint uses a local response and sends no log-derived data.
 
 ## Sensitive data

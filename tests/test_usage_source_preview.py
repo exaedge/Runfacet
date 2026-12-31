@@ -118,3 +118,72 @@ def test_record_hook_cli_outputs_replayable_allowlist_only(tmp_path: Path) -> No
     path.write_text(capture.stdout)
     report = preview("codex-hook", path, (now - timedelta(seconds=5)).isoformat(), datetime.now(UTC).isoformat())
     assert report["stats"]["total_tokens"] == 120
+
+
+def test_claude_preview_scopes_tokens_and_keeps_transcripts_local(tmp_path: Path) -> None:
+    folder = tmp_path / "private-project"
+    folder.mkdir()
+    event = {
+        "type": "assistant", "timestamp": START, "requestId": "private-request",
+        "message": {"id": "private-id", "model": "claude-opus-4", "content": "private-response",
+                    "usage": {"input_tokens": 2, "cache_read_input_tokens": 649,
+                              "cache_creation_input_tokens": 2445, "output_tokens": 951,
+                              "output_tokens_details": {"thinking_tokens": 496}}},
+    }
+    other = deepcopy(event)
+    other["message"]["id"] = "private-other"
+    other["message"]["model"] = "claude-haiku-4"
+    other["timestamp"] = END
+    other["message"]["usage"] = {"input_tokens": 5, "output_tokens": 10}
+    path = folder / "private-session.jsonl"
+    path.write_text("".join(json.dumps(row) + "\n" for row in [event, event, other]))
+    report = preview("claude-code", tmp_path, START, END)
+    assert "private-" not in json.dumps(report)
+    assert report["stats"]["responses"] == 2
+    assert report["stats"]["sessions"] == 1
+    assert report["stats"]["estimated_cost"] is None
+    assert report["stats"]["total_tokens"] == sum(row["tokens"] for row in report["series"]) == 4062
+    assert report["breakdown"]["model"] == [
+        {"key": "claude-haiku-4", "tokens": 15}, {"key": "claude-opus-4", "tokens": 4047}]
+    assert report["token_counters"]["reasoning_tokens"] is None
+    assert report["observed_reasoning_tokens"] == 496
+    assert report["responses_with_reasoning"] == 1
+    assert report["source_diagnostics"]["duplicates"] == 1
+    scoped = preview("claude-code", folder, START, "2026-11-30T12:01:00Z")
+    assert scoped["token_counters"] == dict(input_tokens=3096, cached_input_tokens=649,
+                                             cache_write_tokens=2445, output_tokens=951, reasoning_tokens=496)
+    assert scoped["uncached_input_tokens"] == 2
+    assert scoped["stats"]["total_tokens"] == 4047
+    assert list(folder.iterdir()) == [path]
+
+
+def test_claude_empty_and_subagent(tmp_path: Path) -> None:
+    assert preview("claude-code", tmp_path, START, END)["stats"]["total_tokens"] == 0
+    agents = tmp_path / "project" / "session" / "subagents"
+    agents.mkdir(parents=True)
+    row = {"type": "assistant", "timestamp": END, "message": {
+        "id": "synthetic", "usage": {"input_tokens": 4, "output_tokens": 5}}}
+    (agents / "agent-one.jsonl").write_text(json.dumps(row))
+    report = preview("claude-code", tmp_path, START, END)
+    assert report["stats"]["total_tokens"] == 9
+    assert report["stats"]["responses"] == 1
+
+
+def test_claude_disjoint_agent_usage_and_invalid_timestamp(tmp_path: Path) -> None:
+    root = tmp_path / "hidden-project"
+    agents = root / "hidden-session" / "subagents"
+    agents.mkdir(parents=True)
+    row = {"type": "assistant", "timestamp": START, "message": {
+        "id": "hidden-one", "model": "hidden-value", "usage": {"input_tokens": 2, "output_tokens": 1}}}
+    (root / "hidden-session.jsonl").write_text(json.dumps(row))
+    agent = deepcopy(row)
+    agent["message"]["id"] = "hidden-two"
+    bad = deepcopy(row)
+    bad["timestamp"] = "2026-01-01"
+    (agents / "agent-a.jsonl").write_text("\n".join(map(json.dumps, (agent, row, bad))))
+    report = preview("claude-code", tmp_path, START, END)
+    assert "hidden-" not in json.dumps(report)
+    assert report["source_diagnostics"]["malformed"] == 1
+    assert report["stats"]["total_tokens"] == sum(s["tokens"] for s in report["sessions"]) == 6
+    assert report["stats"]["sessions"] == len(report["sessions"]) == 2
+    assert report["breakdown"]["model"] == [{"key": "unknown", "tokens": 6}]

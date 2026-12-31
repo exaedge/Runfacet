@@ -238,16 +238,18 @@ def validate_catalog(payload: object) -> PricingProfile:
     sources = payload["sources"]
     if not isinstance(sources, dict) or set(sources) != set(profile.rates):
         raise _error("sources must cover exactly the catalog models")
-    for urls in sources.values():
+    for model, urls in sources.items():
+        claude = model.startswith("claude-")
+        hosts = {"platform.claude.com", "docs.anthropic.com"} if claude else {"developers.openai.com", "platform.openai.com"}
         if not isinstance(urls, list) or not 1 <= len(urls) <= 8:
             raise _error("each model needs bounded official source URLs")
         for url in urls:
             if not isinstance(url, str) or len(url) > 2048:
                 raise _error("invalid source URL")
             parsed = urlsplit(url)
-            if (parsed.scheme != "https" or parsed.hostname not in {"developers.openai.com", "platform.openai.com"}
+            if (parsed.scheme != "https" or parsed.hostname not in hosts
                     or parsed.username or parsed.password or parsed.port not in {None, 443}):
-                raise _error("source URL must be official OpenAI HTTPS")
+                raise _error("source URL must be official Anthropic HTTPS" if claude else "source URL must be official OpenAI HTTPS")
     return profile
 
 

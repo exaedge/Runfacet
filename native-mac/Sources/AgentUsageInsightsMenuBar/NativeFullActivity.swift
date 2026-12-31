@@ -35,7 +35,35 @@ struct FullActivityScope: Codable, Equatable, Sendable {
     var count: Int { project.count + model.count + reasoning.count }
 }
 
+struct ClaudeLimits: Decodable {
+    struct Reading: Decodable {
+        struct Point: Decodable {
+            let time: String
+            let remaining: Double
+            let segment: Int
+        }
+        let minutes: Int
+        let remaining: Double
+        let reset_at: String?
+        let points: [Point]
+    }
+    let updated_at: String?
+    let stale: Bool
+    let windows: [Reading]
+}
+
+struct ClaudeTelemetry: Decodable {
+    let requests: Int
+    let priced: Int
+    let estimated_usd: Double?
+    let effort: [String: Int]
+    let compactions: Int
+}
+
 struct FullActivitySnapshot: Decodable {
+    var claude_accounts: ClaudeAccounts?
+    var claude_limits: ClaudeLimits?
+    var claude_otel: ClaudeTelemetry?
     let generated_at: String
     let collection_checked_at: String?
     let scope: FullActivityScope
@@ -175,6 +203,37 @@ struct FullActivityCell: Decodable, Identifiable {
     }
 }
 
+private struct ClaudeHistory: View {
+    let window: ClaudeLimits.Reading
+    let minutes: Int
+
+    var body: some View {
+        Canvas { context, size in
+            let parser = ISO8601DateFormatter()
+            parser.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+            let fallback = ISO8601DateFormatter()
+            let end = Date()
+            let duration = Double(minutes * 60)
+            var last: (CGPoint, Int)?
+            for sample in window.points {
+                guard let stamp = parser.date(from: sample.time) ?? fallback.date(from: sample.time) else { continue }
+                let point = CGPoint(x: size.width * (1 + stamp.timeIntervalSince(end) / duration),
+                                    y: 2 + (size.height - 4) * (1 - sample.remaining / 100))
+                if let (prior, segment) = last, segment == sample.segment {
+                    var line = Path()
+                    line.move(to: prior)
+                    line.addLine(to: point)
+                    context.stroke(line, with: .color(.accentColor), lineWidth: 1.5)
+                }
+                context.fill(Path(ellipseIn: CGRect(x: point.x - 1.5, y: point.y - 1.5, width: 3, height: 3)),
+                             with: .color(.accentColor))
+                last = (point, sample.segment)
+            }
+        }.frame(height: 88).clipped()
+        .accessibilityLabel("Remaining over time, \(window.points.count) observations")
+    }
+}
+
 struct NativeFullActivityView: View {
     @Environment(\.runfacetPalette) private var palette
     @StateObject private var heatmapKeyboard = HeatmapKeyboard()
@@ -186,6 +245,52 @@ struct NativeFullActivityView: View {
     let timeZone: TimeZone
     let region: Locale
     let language: FullLanguage
+
+    @ViewBuilder private var claudeSignals: some View {
+        let limits = model.displayedActivity?.claude_limits
+        Text("Usage limits · Status line").font(.headline)
+        if limits?.windows.isEmpty == true {
+            Text("Claude Code reports these limits on Pro, Max and Ultra after an API response. Team and Enterprise may omit them.").foregroundStyle(palette.muted)
+        }
+        if let stamp = limits?.updated_at {
+            Text("Last reading " + date(stamp) + (limits?.stale == true ? " · Reading delayed" : "")).foregroundStyle(palette.muted)
+        }
+        HStack(alignment: .top, spacing: 20) {
+            ForEach([300, 10080], id: \.self) { minutes in
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(minutes == 300 ? "5h limit" : "Weekly limit").font(.headline)
+                    if let item = limits?.windows.first(where: { $0.minutes == minutes }) {
+                        HStack(spacing: 16) {
+                            ZStack {
+                                Circle().stroke(palette.soft, lineWidth: 10)
+                                Circle().trim(from: 0, to: CGFloat(item.remaining / 100))
+                                    .stroke(palette.link, lineWidth: 10).rotationEffect(.degrees(-90))
+                                Text("\(Int(item.remaining.rounded()))%").font(.headline)
+                            }.frame(width: 80, height: 80)
+                            VStack(alignment: .leading) {
+                                Text("\(100 - Int(item.remaining.rounded()))% used")
+                                Text("\(Int(item.remaining.rounded()))% remaining")
+                                if let reset = item.reset_at { Text("Resets " + date(reset)) }
+                            }
+                        }.padding(8)
+                        Text("Remaining over time").font(.caption)
+                        ClaudeHistory(window: item, minutes: minutes)
+                    } else {
+                        Text("No current reading").foregroundStyle(palette.muted)
+                    }
+                }.frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+        if let info = model.displayedActivity?.claude_otel {
+            Text("OpenTelemetry · Last 72h · All projects").font(.headline)
+            Text("Observed events only. Reported separately from Session logs.").foregroundStyle(palette.muted)
+            let usd = info.estimated_usd.map { String(format: "$%.4f", $0) } ?? "Unavailable"
+            Text("Estimated cost: \(usd) · \(info.priced) of \(info.requests) requests priced")
+            let effort = info.effort.keys.sorted().map { $0 + " × " + String(info.effort[$0] ?? 0) }
+            Text("Effort: " + (effort.isEmpty ? "Unavailable" : effort.joined(separator: " · ")))
+            Text("Successful compactions: \(info.compactions) observed")
+        }
+    }
 
     private var metric: FullActivityMetric { model.activityMetric }
 
@@ -260,7 +365,11 @@ struct NativeFullActivityView: View {
                 } else if model.activityPending {
                     ProgressView(language.text("Reading usage data…"))
                 }
-                NativeCodexUsageLimits(model: usageLimits, clock: clock, region: region)
+                if model.isClaude {
+                    claudeSignals
+                } else {
+                    NativeCodexUsageLimits(model: usageLimits, clock: clock, region: region)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.trailing, 8)

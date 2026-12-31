@@ -1,5 +1,7 @@
 # API-equivalent pricing provenance
 
+On Mac, check for Codex and Claude Code rates together. Automatic checks on GitHub are off by default and run every 24 hours when enabled. Review the verified signed catalog before applying it manually. You can restore the previous catalog. Estimates use API rates and do not represent subscription charges.
+
 - Catalog review date: 2026-12-13
 - Profile version: `2026-12-13-standard`
 - Catalog adoption / effective date: 2026-12-13 (provenance, not model release date)

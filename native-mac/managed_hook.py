@@ -259,11 +259,17 @@ class ManagedHook:
                 self.check_files(paths)
                 if self.telemetry_log and self.telemetry_log.resolve() in self.owned_files(paths):
                     raise LifecycleError("An external telemetry file overlaps managed storage. Move it before retrying.")
+                if action == "uninstall-delete":
+                    from managed_pricing import ManagedPricing
+                    if self.telemetry_log and self.telemetry_log.resolve() == ManagedPricing(self).path:
+                        raise LifecycleError("An external telemetry file overlaps managed storage. Move it before retrying.")
                 for path in self.owned_files(paths):
                     try:
                         path.unlink(missing_ok=True)
                     except OSError:
                         raise LifecycleError(f"Could not remove {path.name}. Close other Runfacet copies and retry.") from None
+                if action == "uninstall-delete":
+                    ManagedPricing(self).clear()
                 return {"state": "removed", "cleared": True, "connected": bool(state.get("connected")) and action == "delete"}
             if action in {"disconnect", "uninstall"}:
                 return {"state": "disconnected" if action == "disconnect" else "uninstall-ready"}

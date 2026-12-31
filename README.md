@@ -15,14 +15,15 @@ it locally. Ordinary usage monitoring needs no external network requests or
 cloud service.
 
 Runfacet is an independent project by ExaEdge, with no affiliation,
-sponsorship, or endorsement from OpenAI.
+sponsorship, or endorsement from OpenAI or Anthropic.
 
 Supported agents
 
 - Codex in the ChatGPT desktop app
 - Codex CLI
+- [Claude Code (preview)](docs/SETUP.md#claude-code)
 
-Support for other agents is planned over time.
+Using Claude Code? [Tell us on GitHub](https://github.com/exaedge/Runfacet/issues/new) what helped and where the numbers looked off. Please leave out transcripts, logs and email addresses.
 
 [Download for Mac](https://github.com/exaedge/Runfacet/releases/latest) · [Installation guide](docs/SETUP.md#install-the-mac-release)
 
@@ -89,7 +90,7 @@ reasoning effort.
   Ordinary usage collection, analysis, and dashboard refresh make no external
   network requests. The optional Codex usage-limit feature uses the local
   Codex CLI and existing sign-in to retrieve allowances, which may involve
-  communication with OpenAI.
+  communication with OpenAI. The Mac app contacts GitHub when you check for pricing catalog updates. Automatic checks are off by default.
 - Estimated cost represents API-equivalent pricing for tokens with known
   rates. Your subscription charge and actual invoice are separate.
 - Project names, task names, and usage patterns can contain sensitive

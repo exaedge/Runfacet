@@ -168,6 +168,24 @@ def _series_bucket_label(bucket: datetime, bucket_minutes: int) -> str:
     return bucket.date().isoformat() if bucket_minutes >= 1440 else bucket.strftime("%Y-%m-%dT%H:%M:00Z")
 
 
+def _point_cost(point, profile: PricingProfile) -> float | None:
+    model = str(point["model"])
+    written = int(point["cache_write_tokens"])
+    hourly = 0
+    if profile.provenance == "anthropic-standard":
+        hourly = point.get("cache_write_1h")
+        if hourly is None and written:
+            return None
+    cost = estimate_cost(model, input_tokens=int(point["input_tokens"]),
+                         cached_input_tokens=int(point["cached_input_tokens"]),
+                         cache_write_tokens=written, output_tokens=int(point["output_tokens"]),
+                         profile=profile)
+    if cost is not None and hourly:
+        rate = profile.rates[model]
+        cost += hourly * (2 * rate.input - rate.cache_write) / 1_000_000
+    return cost
+
+
 class UsageService:
     def __init__(self, store: UsageStore, source_root: Path,
                  pricing_profiles: PricingProfileStore | None = None, *, strict_discovery: bool = False) -> None:
@@ -601,10 +619,7 @@ class UsageService:
             bucket = _series_bucket_label(_series_bucket(observed, width, rolling_start), bucket_minutes)
             input_tokens, output_tokens = int(point["input_tokens"]), int(point["output_tokens"])
             buckets[bucket][0] += input_tokens + output_tokens
-            cost = estimate_cost(str(point["model"]), input_tokens=input_tokens,
-                                 cached_input_tokens=int(point["cached_input_tokens"]),
-                                 cache_write_tokens=int(point["cache_write_tokens"]),
-                                 output_tokens=output_tokens, profile=profile)
+            cost = _point_cost(point, profile)
             buckets[bucket][1] += float(cost or 0)
             if cost is not None:
                 buckets[bucket][2] += input_tokens + output_tokens
@@ -646,10 +661,7 @@ class UsageService:
                 bucket_labels[bucket] = bucket_name
             input_tokens, output_tokens = int(point["input_tokens"]), int(point["output_tokens"])
             tokens = input_tokens + output_tokens
-            cost = estimate_cost(str(point["model"]), input_tokens=input_tokens,
-                                 cached_input_tokens=int(point["cached_input_tokens"]),
-                                 cache_write_tokens=int(point["cache_write_tokens"]),
-                                 output_tokens=output_tokens, profile=profile)
+            cost = _point_cost(point, profile)
             priced_tokens = tokens if cost is not None else 0
             amount = float(cost or 0)
             for dimension in dimensions:
@@ -860,10 +872,7 @@ class UsageService:
             target["_efforts"].add(effort)
             for field in TOKEN_FIELDS:
                 target[field] = int(target[field]) + int(point[field])
-            cost = estimate_cost(str(point["model"]), input_tokens=int(point["input_tokens"]),
-                                 cached_input_tokens=int(point["cached_input_tokens"]),
-                                 cache_write_tokens=int(point["cache_write_tokens"]),
-                                 output_tokens=int(point["output_tokens"]), profile=profile)
+            cost = _point_cost(point, profile)
             if cost is not None:
                 target["estimated_cost"] = float(target["estimated_cost"]) + cost
                 target["priced_tokens"] = int(target["priced_tokens"]) + int(point["input_tokens"]) + int(point["output_tokens"])
@@ -1125,6 +1134,17 @@ class UsageService:
         else:
             result["breakdown"] = self._breakdown(items if breakdown == "project" else attributed, breakdown)
         result["snapshot_id"], result["generated_at"] = raw["snapshot_id"], raw["generated_at"]
+        if raw.get("usage_source") == "claude-code":
+            result["usage_source"] = "claude-code"
+            result["claude_coverage"] = {
+                "responses": len(timeline),
+                "responses_with_reasoning": sum(bool(point.get("thinking_known")) for point in timeline),
+            }
+            result["claude_diagnostics"] = raw["claude_diagnostics"]
+            result["claude_accounts"] = raw.get("claude_accounts")
+            result["claude_rates"] = raw.get("claude_rates", [])
+            if not result["stats"]["priced_tokens"]:
+                result["stats"]["estimated_cost"] = None
         if observed_hook:
             self._observed_hook_view(result, items)
             result["compatibility"] = raw["compatibility"]

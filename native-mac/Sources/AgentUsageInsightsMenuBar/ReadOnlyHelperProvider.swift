@@ -2,7 +2,7 @@ import Foundation
 
 /// App-owned execution boundary: read-only surfaces share one helper process lane.
 actor ReadOnlyHelperProvider {
-    enum Surface { case compact, full, activity, collection, sourceSwitch }
+    enum Surface { case compact, full, activity, collection, sourceSwitch, pricing }
     enum Failure: Error { case superseded }
     private struct Job {
         let surface: Surface

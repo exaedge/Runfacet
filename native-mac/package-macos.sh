@@ -36,6 +36,17 @@ cp -R "$native_dir/python-runtime-licenses" "$resources/"
 # Embedded upstream Mach-O files already carry link-time ad hoc signatures.
 codesign --force --sign - "$app"
 codesign --verify --deep --strict "$app"
+# Check the signed executable, including Swift source references and Mach-O debug paths.
+"$python/bin/python3.13" -I -B - "$app/Contents/MacOS/Runfacet" "$repo_dir" "$work" <<'PYTHON'
+import os
+from pathlib import Path
+import sys
+
+binary = Path(sys.argv[1]).read_bytes()
+for prefix in ("/Users/", "/private/var/folders/", *sys.argv[2:]):
+    if os.fsencode(prefix) in binary:
+        raise SystemExit("Refusing to package a binary with a local build path.")
+PYTHON
 version=$(/usr/bin/plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")
 zip="Runfacet-$version-macos-arm64.zip"
 test ! -e "$out/$zip" && test ! -e "$out/$zip.sha256"

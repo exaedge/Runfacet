@@ -6,8 +6,7 @@ Runfacet's next steps focus on broader agent support and making usage insights e
 
 ## Planned
 
-- Additional coding agents, including Claude Code.
-- Pricing catalog updates directly within Runfacet, including checking for updates and reviewing and applying new rates.
+- Additional coding agents.
 - Historical pricing for more accurate cost estimates across rate changes.
 - Mobile access to usage insights.
 - Dashboard usability and performance improvements.

@@ -136,6 +136,10 @@ enum FullLanguage: String {
         Self.translations[resolved]?.localizedString(forKey: key, value: key, table: nil) ?? key
     }
 
+    func accountLabel(_ choice: ClaudeAccounts.Choice) -> String {
+        choice.id == "unassigned" ? text("Unassigned") : choice.label
+    }
+
     func localized(_ key: LocalizedStringKey) -> Text {
         Text(key, bundle: Self.translations[resolved])
     }
@@ -221,6 +225,7 @@ struct NativeFullView: View {
     @State private var activitySelection: [FullActivityResolution: String] = [:]
     @StateObject private var usageLimits = NativeCodexUsageLimitsModel()
     @State private var windowWidth: CGFloat = 0
+    @State private var choosingClaudeAccount = false
     @GestureState private var sidebarDrag: CGFloat = 0
     @AppStorage("runfacet.full.sidebar-width") private var savedSidebarWidth = 180.0
     @AppStorage("runfacet.full.sidebar-hidden") private var sidebarHidden = false
@@ -252,7 +257,7 @@ struct NativeFullView: View {
                             .buttonStyle(NativeActionButtonStyle(compact: true))
                     }.font(.callout)
                 }
-                if model.destination == "Overview", coordinator.managedHook != nil {
+                if model.destination == "Overview", coordinator.managedHook != nil, !model.isClaude {
                     NativeOnboardingCard(coordinator: coordinator, onHelp: { model.showAbout(.faq) },
                                          onConversations: { model.destination = "Tasks" }, hasSnapshot: model.snapshot != nil)
                 }
@@ -278,18 +283,23 @@ struct NativeFullView: View {
                 else if model.destination == "Settings" {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 18) {
-                            GroupBox { dataSourceSettings }
-                            GroupBox { NativeDataPrivacy(coordinator: coordinator, showHelp: { model.showAbout(.faq) }) }
+                            if !model.isClaude {
+                                GroupBox { dataSourceSettings }
+                                GroupBox { NativeDataPrivacy(coordinator: coordinator, showHelp: { model.showAbout(.faq) }) }
+                            }
                             GroupBox { displaySettings }
-                            GroupBox { startupViewSettings }
+                            if !model.isClaude {
+                                GroupBox { startupViewSettings }
+                            }
                             GroupBox {
                                 NativePricingReadOnlyView(profile: model.snapshot?.pricing_profile, region: region.locale,
-                                                          showsWebEditingGuidance: !coordinator.isCollectionMode)
+                                                          showsWebEditingGuidance: !model.isClaude && !coordinator.isCollectionMode && coordinator.managedHook == nil,
+                                                          updater: model.isClaude || (coordinator.managedHook != nil && model.dataSource != .sessionLogs) ? coordinator.pricingUpdater : nil)
                             }
                         }.padding(.trailing, nativeScrollbarInset)
                     }
                 }
-                else if model.destination == "Overview", coordinator.managedHook != nil, model.snapshot == nil { Spacer() }
+                else if model.destination == "Overview", coordinator.managedHook != nil, !model.isClaude, model.snapshot == nil { Spacer() }
                 else if let value = model.snapshot {
                     let breakdown = value.breakdownDimension(preferred: model.query.breakdown)
                     let truncated = value.breakdownTruncated(for: breakdown)
@@ -300,17 +310,19 @@ struct NativeFullView: View {
                     }
                     switch model.destination {
                     case "Tasks": tasks(value)
+                    case "Diagnostics" where model.isClaude:
+                        claudeDiagnostics(value)
                     case "Diagnostics": NativeDiagnosticsView(value:value,viewIncomplete:{ model.viewIncomplete() },openPricing:{ model.destination="Settings" })
                     default: overview(value)
                     }
                 } else {
                     Spacer()
                     if model.pending || coordinator.refreshing { ProgressView(language.text("Reading usage data…")) }
-                    language.localized(LocalizedStringKey(coordinator.isCollectionMode ? "No snapshot yet. Choose Sources in Compact, then Refresh." : "Saved snapshot unavailable. Refresh to try again."))
+                    language.localized(LocalizedStringKey(!model.isClaude && coordinator.isCollectionMode ? "No snapshot yet. Choose Sources in Compact, then Refresh." : "Saved snapshot unavailable. Refresh to try again."))
                         .foregroundStyle(palette.muted)
                     Spacer()
                 }
-                if coordinator.isCollectionMode && ["Settings", "Diagnostics", "About"].contains(model.destination) {
+                if !model.isClaude && coordinator.isCollectionMode && ["Settings", "Diagnostics", "About"].contains(model.destination) {
                     Divider()
                     language.localized("Selected sources remain read-only · Partial metadata coverage · Manage sources in Compact")
                         .font(.caption).foregroundStyle(palette.muted).textSelection(.enabled)
@@ -344,6 +356,11 @@ struct NativeFullView: View {
         .groupBoxStyle(RunfacetGroupBoxStyle()).onAppear {
             model.open()
         }.onDisappear { model.close() }
+        .onChange(of: model.isClaude) { _ in
+            drawerOpen = false
+            collapsedConversationGroups.removeAll()
+            activitySelection.removeAll()
+        }
         .onChange(of: model.query.selected_id) { if $0 == nil { drawerOpen = false } }
         .task(id: model.viewActionStatus) {
             guard let status = model.viewActionStatus else { return }
@@ -351,6 +368,47 @@ struct NativeFullView: View {
             do { try await Task.sleep(for: .seconds(3)) } catch { return }
             model.dismissViewActionStatus()
         }
+    }
+
+    @ViewBuilder private func claudeRates(_ value: FullSnapshot) -> some View {
+        if let rates = value.claude_rates {
+            DisclosureGroup("Claude API rates · USD per 1M tokens") {
+                VStack(alignment: .leading) {
+                    Text("Standard API estimates. Subscription charges may differ.")
+                    Grid(alignment: .leading, horizontalSpacing: 16) {
+                        GridRow {
+                            Text("Model")
+                            Text("Input")
+                            Text("Read")
+                            Text("Write 5m")
+                            Text("Write 1h")
+                            Text("Output")
+                        }.bold()
+                        ForEach(rates, id: \.model) { rate in
+                            GridRow {
+                                Text(rate.model)
+                                Text(rate.input, format: .number)
+                                Text(rate.cached_input, format: .number)
+                                Text(rate.cache_write, format: .number)
+                                Text(rate.cache_write_1h, format: .number)
+                                Text(rate.output, format: .number)
+                            }
+                        }
+                    }.monospacedDigit()
+                }.font(.caption).textSelection(.enabled)
+            }
+        }
+    }
+
+    private func claudeDiagnostics(_ value: FullSnapshot) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Claude Code · Session logs (unofficial)").font(.headline)
+            if let counts = value.claude_coverage {
+                Text("Responses with reasoning metadata: \(counts.responses_with_reasoning) / \(counts.responses)")
+            }
+            claudeRates(value)
+            Spacer()
+        }.textSelection(.enabled)
     }
 
     private var dataSourceSettings: some View {
@@ -363,7 +421,7 @@ struct NativeFullView: View {
                 guard canSwitch, let choice = FullUsageSource(rawValue: value) else { return }
                 Task { await model.switchDataSource(choice) }
             }), options: source == nil ? [("", language.text("Unavailable"))]
-                 : FullUsageSource.allCases.map { ($0.rawValue, language.text($0.label)) }, compact: true)
+                 : [FullUsageSource.sessionLogs, .codexHook].map { ($0.rawValue, language.text($0.label)) }, compact: true)
                 .frame(maxWidth: 255)
                 .disabled(!canSwitch)
             language.localized("Set up and trust the Hook in Codex to start recording usage.")
@@ -641,12 +699,121 @@ struct NativeFullView: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
+    @ViewBuilder private var accountRows: some View {
+        if let accounts = model.claudeAccounts {
+            VStack(spacing: 4) {
+                ForEach(accounts.choices) { choice in
+                    Button {
+                        choosingClaudeAccount = false
+                        model.selectClaude(true, account: choice.id)
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: "checkmark").foregroundStyle(palette.link)
+                                .opacity(choice.id == accounts.selected ? 1 : 0)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(language.accountLabel(choice)).font(.callout.weight(.semibold))
+                                    .foregroundStyle(palette.text).fixedSize(horizontal: false, vertical: true)
+                                Text([choice.current ? "Current" : nil, choice.last_seen.map { String($0.prefix(10)) }]
+                                    .compactMap { $0 }.joined(separator: " · "))
+                                    .font(.caption).foregroundStyle(palette.muted)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .padding(8)
+                        .background(choice.id == accounts.selected ? palette.link.opacity(0.15) : palette.soft,
+                                    in: RoundedRectangle(cornerRadius: 6))
+                        .contentShape(Rectangle())
+                    }.buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private var agentSwitch: some View {
+        HStack(spacing: 0) {
+            agentButton("Codex", claude: false)
+            agentButton("Claude Code", claude: true)
+            if model.isClaude, let accounts = model.claudeAccounts,
+               !accounts.choices.isEmpty,
+               let selected = accounts.choices.first(where: { $0.id == accounts.selected }) {
+                Button { choosingClaudeAccount.toggle() } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "person.crop.circle")
+                        VStack(alignment: .leading, spacing: 0) {
+                            let parts = language.accountLabel(selected).components(separatedBy: " · ")
+                            Text(parts[0]).lineLimit(1).truncationMode(.middle)
+                            if parts.count > 1 {
+                                Text(parts.dropFirst().joined(separator: " · "))
+                                    .font(.caption).foregroundStyle(palette.muted).lineLimit(1).truncationMode(.middle)
+                            }
+                        }
+                        Image(systemName: "chevron.down").font(.caption2)
+                    }
+                    .font(.callout.weight(.semibold))
+                    .padding(.horizontal, 8)
+                    .frame(maxWidth: windowWidth < 1200 ? 194 : 260, minHeight: 32)
+                    .foregroundStyle(palette.text)
+                    .background(palette.link.opacity(0.12), in: RoundedRectangle(cornerRadius: 6))
+                    .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(palette.link.opacity(0.4)))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .padding(.leading, 5)
+                .popover(isPresented: $choosingClaudeAccount, arrowEdge: .bottom) {
+                    ViewThatFits(in: .vertical) {
+                        accountRows
+                        ScrollView { accountRows }
+                    }
+                    .frame(width: 360)
+                    .frame(maxHeight: 360)
+                    .padding(8).background(palette.content)
+                }
+                .help(language.accountLabel(selected))
+                .accessibilityValue(selected.label)
+                .accessibilityLabel("Account and workspace")
+            }
+        }
+        .padding(3)
+        .background(palette.soft, in: RoundedRectangle(cornerRadius: 9))
+        .disabled(model.sourceSwitchPending)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("usage-agent")
+
+    }
+
+    private func agentButton(_ title: String, claude: Bool) -> some View {
+        let selected = model.isClaude == claude
+        let lavender = Color(red: 0.84, green: 0.74, blue: 1)
+        let ink = Color(red: 0.12, green: 0.08, blue: 0.19)
+        return Button { model.selectClaude(claude) } label: {
+            Text(verbatim: title)
+                .font(.system(size: 14, weight: selected ? .bold : .medium))
+                .foregroundStyle(selected ? ink : palette.text)
+                .frame(width: claude ? 116 : 90, height: NativeTheme.controlHeight - 6)
+                .background(selected ? lavender : Color.clear, in: RoundedRectangle(cornerRadius: 7))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
     private var header: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top) {
                 HStack(spacing: 14) {
                     Text(language.text(model.destination == "Tasks" ? "Conversations" : model.destination)).font(.system(size: 27, weight: .semibold, design: display.theme.headingDesign))
+                        .fixedSize(horizontal: true, vertical: false)
                         .accessibilityAddTraits(.isHeader).textSelection(.enabled)
+                    agentSwitch
+                    if model.isClaude || model.dataSource == .sessionLogs {
+                        ViewThatFits(in: .horizontal) {
+                            Text("Session logs (unofficial)").fixedSize()
+                            Text("Session logs\n(unofficial)").fixedSize()
+                            Image(systemName: "info.circle").help("Session logs (unofficial)")
+                        }
+                        .font(.caption).foregroundStyle(palette.muted)
+                        .accessibilityLabel("Session logs (unofficial)")
+                    }
                     if model.destination == "Activity" {
                         if model.activityPending { ProgressView().controlSize(.small) }
                     } else if model.destination != "Settings" &&
@@ -664,7 +831,7 @@ struct NativeFullView: View {
                     }
                 }
                 Spacer(minLength: 12)
-                if model.destination == "Overview" {
+                if model.destination == "Overview", !model.isClaude {
                     NativeStartupViewButton(language: language, save: model.saveStartupView)
                 }
                 if model.destination != "Settings" {
@@ -720,12 +887,16 @@ struct NativeFullView: View {
 
     private var overviewActions: some View {
         HStack(spacing: 12) {
-                NativeChoiceMenu(title: language.text("Refresh"), selection: Binding(
-                    get: { coordinator.refreshInterval }, set: { coordinator.setHelperRefreshInterval($0) }
-                ), options: [("live", language.text("Live")), ("manual", language.text("Manual")), ("30s", "30s"), ("1m", "1m"), ("5m", "5m")],
-                                 compact: true, showsTitle: true).frame(width: 132)
+                if !model.isClaude {
+                    NativeChoiceMenu(title: language.text("Refresh"), selection: Binding(
+                        get: { coordinator.refreshInterval }, set: { coordinator.setHelperRefreshInterval($0) }
+                    ), options: [("live", language.text("Live")), ("manual", language.text("Manual")), ("30s", "30s"), ("1m", "1m"), ("5m", "5m")],
+                                     compact: true, showsTitle: true).frame(width: 132)
+                }
                 Spacer()
-                Button(language.text("Copy view link")) { model.copyViewLink { text in NSPasteboard.general.clearContents(); return NSPasteboard.general.setString(text, forType: .string) } }
+                if !model.isClaude {
+                    Button(language.text("Copy view link")) { model.copyViewLink { text in NSPasteboard.general.clearContents(); return NSPasteboard.general.setString(text, forType: .string) } }
+                }
         }.buttonStyle(NativeActionButtonStyle(compact: true))
     }
 
@@ -834,6 +1005,7 @@ struct NativeFullView: View {
                     }
                     Spacer(minLength: 0)
                 }.padding(.vertical, 4)
+                if model.isClaude { claudeRates(value) }
                 HStack {
                     language.localized("Usage over time").font(.headline).textSelection(.enabled)
                     Spacer(minLength: 12)
@@ -922,7 +1094,7 @@ struct NativeFullView: View {
                 Divider()
                 HStack(spacing: 32) {
                     stat("Sessions", String(value.stats.sessions))
-                    stat("Cached input share", value.stats.cache_hit_rate.map { "\(Int($0 * 100))%" } ?? "Unknown")
+                    stat("Cached input share", value.stats.cache_hit_rate.map { "\(Int(($0 * 100).rounded()))%" } ?? "Unknown")
                 }
                 language.localized("Pricing: \(coverage(value.stats.pricing_coverage ?? value.priced_coverage, partial: value.stats.cost_partial)) · \(value.stats.incomplete_sessions) incomplete sessions · Format: \(value.compatibility?.status ?? "unchecked")")
                     .font(.callout).foregroundStyle(.secondary)
@@ -1268,7 +1440,20 @@ struct NativeFullView: View {
             ScrollView {
                 Group {
                     if let row = model.selected {
-                        if model.dataSource == .codexHook { hookDetail(row, currency: currency) }
+                        if model.isClaude {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(row.label).font(.headline).textSelection(.enabled)
+                                entry("Project", row.project)
+                                entry("Model", row.model)
+                                entry("Effort", effortLabel(row.reasoning))
+                                entry("Input / Output", number(row.input_tokens) + " / " + number(row.output_tokens))
+                                entry("Cached / Cache write", number(row.cached_input_tokens) + " / " + number(row.cache_write_tokens))
+                                entry("Tokens", displayNumber(row.total_tokens))
+                                entry("Cost", money(row.estimated_cost, currency: currency, coverage: row.pricing_coverage))
+                                conversationHealth(row.health)
+                            }
+                        }
+                        else if model.dataSource == .codexHook { hookDetail(row, currency: currency) }
                         else { detail(row, currency: currency) }
                     }
                     else if model.pending { ProgressView(language.text("Reading conversation details…")).padding() }

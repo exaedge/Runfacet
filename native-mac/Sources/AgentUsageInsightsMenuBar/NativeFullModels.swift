@@ -365,11 +365,37 @@ struct FullBreakdown: Decodable {
 enum FullUsageSource: String, CaseIterable, Decodable {
     case sessionLogs = "session-jsonl"
     case codexHook = "codex-hook"
+    case claudeCode = "claude-code"
 
-    var label: String { self == .sessionLogs ? "Session logs" : "Codex Hook" }
+    var label: String {
+        switch self {
+        case .sessionLogs: return "Session logs"
+        case .codexHook: return "Codex Hook"
+        case .claudeCode: return "Claude Code"
+        }
+    }
+}
+
+struct ClaudeCoverage: Decodable {
+    let responses: Int
+    let responses_with_reasoning: Int
+}
+
+struct ClaudeAccounts: Decodable {
+    struct Choice: Decodable, Identifiable {
+        let id: String
+        let label: String
+        let current: Bool
+        let last_seen: String?
+    }
+    let selected: String
+    let choices: [Choice]
 }
 
 struct FullSnapshot: Decodable {
+    let claude_accounts: ClaudeAccounts?
+    let claude_rates: [ClaudeRate]?
+    let claude_coverage: ClaudeCoverage?
     let usage_source: FullUsageSource?
     var dataSource: FullUsageSource { usage_source ?? .sessionLogs }
 
@@ -544,4 +570,9 @@ func decodeFullStream(_ data: Data, query: FullQuery) throws -> FullSnapshot {
     }
     result.tasks = rows; result.color_models = models
     return result
+}
+
+struct ClaudeRate: Decodable {
+    let model: String
+    let input, cached_input, cache_write, cache_write_1h, output: Double
 }

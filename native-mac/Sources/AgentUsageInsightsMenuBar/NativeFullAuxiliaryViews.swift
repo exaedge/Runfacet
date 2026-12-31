@@ -299,14 +299,17 @@ struct NativePricingReadOnlyView: View {
     let profile: FullPricingProfile?
     let region: Locale
     let showsWebEditingGuidance: Bool
+    var updater: NativePricingUpdater? = nil
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
                     language.localized("Pricing").font(.headline)
                     if let profile {
-                        language.localized("Configured rates · \(profile.currency) · Read only in Native Full")
-                            .foregroundStyle(palette.muted)
+                        if updater == nil {
+                            language.localized("Configured rates · \(profile.currency) · Read only in Native Full")
+                                .foregroundStyle(palette.muted)
+                        } else { Text(profile.currency).foregroundStyle(palette.muted) }
                     } else {
                         language.localized("Configured profile unavailable.").foregroundStyle(palette.muted)
                     }
@@ -318,6 +321,7 @@ struct NativePricingReadOnlyView: View {
                     }.buttonStyle(NativeActionButtonStyle(compact: true)).pointingHandOnHover()
                 }
             }
+            if let updater { NativePricingUpdateControls(updater: updater, region: region) }
             if let profile {
                 DisclosureGroup(language.text("Rate details")) {
                     rateDetails(profile).padding(.top, 8)
@@ -330,7 +334,9 @@ struct NativePricingReadOnlyView: View {
         VStack(alignment: .leading, spacing: 8) {
                 language.localized("Version \(profile.profile_version) · effective \(profile.effective_from) · \(profile.currency)").textSelection(.enabled)
                 language.localized("Source: \(profile.source) · \(profile.provenance)").foregroundStyle(.secondary)
-                language.localized("Values are from the configured canonical profile at the last successful read. Matching bundled values does not establish official retrieval, price history or restoration support.").font(.caption).foregroundStyle(.secondary)
+                if updater == nil {
+                    language.localized("Values are from the configured canonical profile at the last successful read. Matching bundled values does not establish official retrieval, price history or restoration support.").font(.caption).foregroundStyle(.secondary)
+                }
                 language.localized("Rates per 1 million tokens · profile schema \(profile.schema_version)").font(.headline)
                 Table(profile.model_rates) {
                     TableColumn(language.text("Model"),value:\.model).width(min:180,ideal:260)
@@ -339,7 +345,9 @@ struct NativePricingReadOnlyView: View {
                     TableColumn(language.text("Cache write")) { Text($0.cache_write.formatted(.number.locale(region))) }
                     TableColumn(language.text("Output")) { Text($0.output.formatted(.number.locale(region))).padding(.trailing, nativeScrollbarInset) }
                 }.frame(height: 240)
-                language.localized("Native price history/restore: \(profile.history_status). Save, import, export and reset are not available in this read-only preview.").font(.caption).foregroundStyle(.secondary)
+                if updater == nil {
+                    language.localized("Native price history/restore: \(profile.history_status). Save, import, export and reset are not available in this read-only preview.").font(.caption).foregroundStyle(.secondary)
+                }
         }
     }
 }

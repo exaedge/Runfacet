@@ -1,7 +1,7 @@
 [project]
 name = "agent-usage-insights"
-version = "0.3.5"
-description = "Local, privacy-preserving Codex usage insights"
+version = "0.3.6"
+description = "Local, privacy-preserving usage insights for Codex and Claude Code"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]

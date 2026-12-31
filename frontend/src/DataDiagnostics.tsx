@@ -17,7 +17,7 @@ const healthMetrics = [
 
 function savedFormatRecognition(snapshot: Snapshot) {
   const scan = snapshot.saved_compatibility;
-  if (snapshot.usage_source === "codex-hook" || !scan?.last_scan_at
+  if (snapshot.usage_source === "codex-hook" || snapshot.usage_source === "claude-code" || !scan?.last_scan_at
       || typeof scan.known_envelope_count !== "number" || typeof scan.unknown_envelope_count !== "number") return null;
   return { ...scan, last_scan_at: scan.last_scan_at, recognized: scan.known_envelope_count, unrecognized: scan.unknown_envelope_count };
 }
@@ -45,9 +45,10 @@ export function compatibilityImpact(status: CompatibilityStatus) {
   return "Run a log-format scan to check whether this parser recognizes the current Codex record shapes.";
 }
 
-export function DataDiagnostics({ open, snapshot, checking, updateStatus, onClose, onCheckCompatibility, onCheckForUpdates, onOpenPricing, onViewIncomplete }: {
+export function DataDiagnostics({ open, snapshot, readOnly = false, checking, updateStatus, onClose, onCheckCompatibility, onCheckForUpdates, onOpenPricing, onViewIncomplete }: {
   open: boolean;
   snapshot: Snapshot;
+  readOnly?: boolean;
   checking: boolean;
   updateStatus: string;
   onClose: () => void;
@@ -57,7 +58,8 @@ export function DataDiagnostics({ open, snapshot, checking, updateStatus, onClos
   onViewIncomplete: () => void;
 }) {
   const panel = useRef<HTMLDialogElement>(null);
-  const sessionLogs = snapshot.usage_source !== "codex-hook";
+  const claude = snapshot.usage_source === "claude-code";
+  const sessionLogs = !claude && snapshot.usage_source !== "codex-hook";
   const savedScan = savedFormatRecognition(snapshot);
   const liveScan = snapshot.compatibility;
   const unsavedScan = sessionLogs && liveScan?.last_scan_at && liveScan.last_scan_at !== savedScan?.last_scan_at ? liveScan : null;
@@ -87,7 +89,7 @@ export function DataDiagnostics({ open, snapshot, checking, updateStatus, onClos
         : complete === null ? `${total.toLocaleString("en-US")} observed conversations`
         : `${complete.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} ${sessionLogs ? "conversations fully analyzed" : "captured conversations analyzed"}`}</p>
       {needsAttention && <p>{incomplete.toLocaleString("en-US")} conversations may have incomplete token totals.</p>}
-      {total > 0 && !sessionLogs && <p>Counts cover records captured by the Codex Hook. Coverage of all Codex activity is unknown.</p>}
+      {total > 0 && snapshot.usage_source === "codex-hook" && <p>Counts cover records captured by the Codex Hook. Coverage of all Codex activity is unknown.</p>}
       {needsAttention && <button className="link-button" type="button" onClick={onViewIncomplete}>View affected conversations</button>}
     </section>
 
@@ -96,7 +98,7 @@ export function DataDiagnostics({ open, snapshot, checking, updateStatus, onClos
       <p className="diagnostic-value">{hasTokens ? `${Math.round(snapshot.priced_coverage * 100)}% of displayed tokens have a configured price` : "No tokens to price in the selected view"}</p>
       {hasTokens && snapshot.priced_coverage < 1 && <p>Estimated cost excludes tokens without a configured price.</p>}
       {models.length > 0 && <details className="technical-details"><summary>Unpriced models</summary><ul>{models.map((model) => <li key={model}><code>{model}</code></li>)}</ul></details>}
-      <button className="link-button" type="button" onClick={onOpenPricing}>Open pricing settings</button>
+      {!readOnly && !claude && <button className="link-button" type="button" onClick={onOpenPricing}>Open pricing settings</button>}
     </section>
 
     {savedScan && <section className="diagnostic-card" aria-labelledby="log-format-title">
@@ -108,7 +110,7 @@ export function DataDiagnostics({ open, snapshot, checking, updateStatus, onClos
       </div>
       <p className="diagnostic-value">{inspected ? `${percent(savedScan.coverage ?? savedScan.recognized / inspected)} of inspected records recognized` : "0 records inspected"}</p>
       {inspected > 0 && <p>{compatibilityImpact(savedScan)}</p>}
-      {formatWarning && <div className="diagnostic-guidance"><p>Check for a Runfacet update. If the issue persists, report the reason counts shown below.</p><button className="link-button" type="button" onClick={() => void onCheckForUpdates()}>Check for updates</button>{updateStatus && <span role="status">{updateStatus}</span>}</div>}
+      {formatWarning && <div className="diagnostic-guidance"><p>Check for a Runfacet update. If the issue persists, report the reason counts shown below.</p>{!readOnly && <button className="link-button" type="button" onClick={() => void onCheckForUpdates()}>Check for updates</button>}{updateStatus && <span role="status">{updateStatus}</span>}</div>}
       <details className="technical-details"><summary>Technical details</summary><dl>
         <dt>Inspected records</dt><dd>{inspected.toLocaleString("en-US")}</dd>
         <dt>Recognized records</dt><dd>{savedScan.recognized.toLocaleString("en-US")}</dd>
@@ -131,7 +133,7 @@ export function DataDiagnostics({ open, snapshot, checking, updateStatus, onClos
     </section>}
 
     {sessionLogs && <>
-      <div className="diagnostic-actions"><button className="link-button" type="button" onClick={() => void onCheckCompatibility()} disabled={checking}>{checking ? "Scanning…" : savedScan || unsavedScan ? "Recheck all logs" : "Scan log format"}</button></div>
+      {!readOnly && <div className="diagnostic-actions"><button className="link-button" type="button" onClick={() => void onCheckCompatibility()} disabled={checking}>{checking ? "Scanning…" : savedScan || unsavedScan ? "Recheck all logs" : "Scan log format"}</button></div>}
       <p role="status">{unsavedScan && `Latest scan: ${(unsavedScan.known_envelope_count ?? 0) + (unsavedScan.unknown_envelope_count ?? 0) === 0 ? "No records found" : compatibilityLabels[unsavedScan.status]}. The result appears in Record recognition after it is saved with a snapshot.`}</p>
     </>}
   </dialog>;

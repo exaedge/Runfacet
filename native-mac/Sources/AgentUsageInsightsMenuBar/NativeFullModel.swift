@@ -10,7 +10,7 @@ final class NativeFullModel: ObservableObject {
         didSet {
             guard oldValue != destination, opened else { return }
             if destination == "Activity" { requestActivity() }
-            else if destination == "Settings", snapshot == nil, !running { request() }
+            else if snapshot == nil, !running, destination == "Settings" || oldValue == "Activity" { request() }
         }
     }
     @Published var aboutSection: NativeAboutSection = .about
@@ -85,11 +85,52 @@ final class NativeFullModel: ObservableObject {
         else if !running { request(background: true) }
     }
     func refresh() {
-        if let onManualRefresh { onManualRefresh() }
+        if !isClaude, let onManualRefresh { onManualRefresh() }
         else if destination == "Activity" { requestActivity() }
         else { request() }
     }
-    var dataSource: FullUsageSource? { snapshot?.dataSource ?? expectedSource }
+    @Published private(set) var isClaude = false
+
+    private var claudeAccount: String?
+    @Published private(set) var claudeAccounts: ClaudeAccounts?
+
+    private func acceptAccounts(_ accounts: ClaudeAccounts?) {
+        guard isClaude, let accounts else { return }
+        claudeAccount = accounts.selected
+        claudeAccounts = accounts
+    }
+
+    func selectClaude(_ enabled: Bool, account: String? = nil) {
+        guard !stopped, !sourceSwitchPending, enabled != isClaude || (enabled && account != nil && account != claudeAccount) else { return }
+        claudeAccount = account
+        if !enabled { claudeAccounts = nil }
+        isClaude = enabled
+        snapshot = nil
+        activitySnapshot = nil
+        projectionErrorStatus = nil
+        allUnavailable = nil
+        sourceSwitchError = false
+        viewActionStatus = nil
+        hiddenSeries.removeAll()
+        pending = false
+        status = "Loading"
+        var next = FullQuery()
+        next.period = query.period
+        next.start = query.start
+        next.end = query.end
+        next.interval_minutes = query.interval_minutes
+        updating = true
+        query = next
+        updating = false
+        invalidateProjection()
+    }
+
+    private func acceptsSource(_ source: FullUsageSource) -> Bool {
+        if isClaude { return source == .claudeCode }
+        return source != .claudeCode && (expectedSource == nil || source == expectedSource)
+    }
+
+    var dataSource: FullUsageSource? { isClaude ? .claudeCode : snapshot?.dataSource ?? expectedSource }
     private var alternateSourceHelper: SyntheticCompactHelper? {
         if let previousSourceHelper { return previousSourceHelper }
         guard let config = helper.config else { return nil }
@@ -100,10 +141,10 @@ final class NativeFullModel: ObservableObject {
         alternate.config = alternateConfig
         return alternate
     }
-    var canSwitchDataSource: Bool { dataSource != nil && alternateSourceHelper != nil && !sourceSwitchPending }
+    var canSwitchDataSource: Bool { !isClaude && dataSource != nil && alternateSourceHelper != nil && !sourceSwitchPending }
 
     func switchDataSource(_ source: FullUsageSource) async {
-        guard !stopped, canSwitchDataSource, dataSource != source, let alternate = alternateSourceHelper else { return }
+        guard source != .claudeCode, !stopped, canSwitchDataSource, dataSource != source, let alternate = alternateSourceHelper else { return }
         let current = helper
         let requested = query
         sourceSwitchPending = true
@@ -126,6 +167,7 @@ final class NativeFullModel: ObservableObject {
     }
 
     func clearManagedUsage() {
+        guard !isClaude else { return }
         snapshot = nil
         activitySnapshot = nil
         activityUnavailable = false
@@ -140,6 +182,10 @@ final class NativeFullModel: ObservableObject {
     func replaceHelper(_ helper: SyntheticCompactHelper) {
         self.helper = helper
         collectionFailed = false // Only a successfully published collection replaces the helper.
+        if !isClaude { invalidateProjection() }
+    }
+
+    private func invalidateProjection() {
         updateStatus()
         revision += 1
         updating = true; query.revision = revision; updating = false
@@ -154,17 +200,18 @@ final class NativeFullModel: ObservableObject {
     }
     func collectionState(collecting: Bool, failed: Bool = false) {
         collectionPending = collecting
+        if failed { collectionFailed = true }
+        if isClaude { return }
         if collecting { pending = true }
         else if !running { pending = false }
-        if failed { collectionFailed = true }
         updateStatus()
     }
     private func updateStatus() {
         // Projection failures (including All) remain actionable above collection
         // progress/failure; successful saved reads clear only projection errors.
         if let projectionErrorStatus { status = projectionErrorStatus }
-        else if collectionPending { status = "Collecting local usage…" }
-        else if collectionFailed { status = snapshot == nil ? "Collection unavailable" : "Stale · collection unavailable" }
+        else if !isClaude && collectionPending { status = "Collecting local usage…" }
+        else if !isClaude && collectionFailed { status = snapshot == nil ? "Collection unavailable" : "Stale · collection unavailable" }
         else if let snapshot { status = snapshot.isFresh ? "Current" : "Stale" }
     }
 
@@ -177,22 +224,30 @@ final class NativeFullModel: ObservableObject {
 
     private func requestActivity(background: Bool = false) {
         guard !stopped, !activityPending else { return }
-        guard helper.config != nil || activityLoader != nil else {
+        guard isClaude || helper.config != nil || activityLoader != nil else {
             activityUnavailable = true
             return
         }
         activityRevision += 1
         let revision = activityRevision
         let scope = activityScope
+        let isClaude = isClaude
+        let claudeAccount = claudeAccount
         let helper = helper
         activityPending = true
         Task {
             do {
                 let value: FullActivitySnapshot
-                if let activityLoader { value = try await activityLoader(scope) }
-                else { value = try await helper.activity(scope, background: background, revision: revision) }
+                if !isClaude, let activityLoader { value = try await activityLoader(scope) }
+                else {
+                    var reader = helper
+                    reader.claudeCode = isClaude
+                    reader.claudeAccount = claudeAccount
+                    value = try await reader.activity(scope, background: background, revision: revision)
+                }
                 guard value.scope == scope, value.isComplete else { throw SyntheticCompactHelper.Failure.invalidReply }
                 guard activityRevision == revision else { return }
+                acceptAccounts(value.claude_accounts)
                 activitySnapshot = value
                 activityUnavailable = false
             } catch {
@@ -205,7 +260,7 @@ final class NativeFullModel: ObservableObject {
     }
     func request(background: Bool = false) {
         guard !stopped else { return }
-        guard helper.config != nil || loader != nil || !helper.readOnly else {
+        guard isClaude || helper.config != nil || loader != nil || !helper.readOnly else {
             if collectionPending || collectionFailed || projectionErrorStatus != nil { updateStatus() }
             else { status = "Choose Sources to create an app-owned collection." }
             return
@@ -228,11 +283,17 @@ final class NativeFullModel: ObservableObject {
                 do {
                     let value: FullSnapshot
                     if let loader { value = try await loader(requested) }
-                    else { value = try await helper.full(requested, background: background) }
+                    else {
+                        var reader = helper
+                        reader.claudeCode = isClaude
+                        reader.claudeAccount = claudeAccount
+                        value = try await reader.full(requested, background: background)
+                    }
                     if requested.revision == revision {
                         guard value.effective_query == requested,
                               value.comparison.query_revision == requested.revision,
-                              expectedSource == nil || value.dataSource == expectedSource else { throw SyntheticCompactHelper.Failure.invalidReply }
+                              acceptsSource(value.dataSource) else { throw SyntheticCompactHelper.Failure.invalidReply }
+                        acceptAccounts(value.claude_accounts)
                         snapshot = value
                         projectionNeedsRead = false
                         allUnavailable = nil
@@ -250,7 +311,7 @@ final class NativeFullModel: ObservableObject {
                 }
                 current = waiting; waiting = nil
             }
-            running = false; pending = collectionPending
+            running = false; pending = !isClaude && collectionPending
             updateStatus()
         }
     }

@@ -1,14 +1,16 @@
 """Bounded Native Full projection of saved normalized metadata; never collects."""
 from datetime import UTC, datetime, timedelta
 import json
+import os
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from read_only_helper import (SnapshotProjection, read_small, read_snapshot)
+from agent_usage_insights.activity import project_activity
 from agent_usage_insights.conversation_health import health_observation_counts
 from agent_usage_insights.pricing import MAX_PROFILE_BYTES, validate_profile, profile_digest
 from agent_usage_insights.service import (
-    HOOK_TURN_SPEEDS, NICE_CUSTOM_INTERVALS, PERIOD_WINDOWS, SORT_COLUMNS, _observed_datetime, _resolve_project_metadata,
+    HOOK_TURN_SPEEDS, NICE_CUSTOM_INTERVALS, PERIOD_WINDOWS, SORT_COLUMNS,
 )
 
 MAX_REPLY_BYTES = 512 * 1024
@@ -17,8 +19,6 @@ MAX_ROWS = 200
 # Matches the two existing 64 MiB saved payload/timeline input guards.
 MAX_TRANSPORT_BYTES = 128 * 1024 * 1024
 FRAME_RECORDS = 100
-ACTIVITY_RESOLUTIONS = {'1h': 60, '30m': 30, '15m': 15}
-ACTIVITY_FILTERS = ('project', 'model', 'reasoning')
 
 
 class AllUnavailable(ValueError):
@@ -126,95 +126,25 @@ def projection_time(config):
     return end.astimezone(UTC)
 
 
+def claude_activity(scope):
+    from agent_usage_insights.claude_dashboard import collect_claude, claude_activity as project_claude
+    raw = collect_claude(Path(os.environ['RUNFACET_CLAUDE_PROJECTS']), os.getenv('RUNFACET_CLAUDE_ACCOUNT'))[1]
+    return project_claude(raw, scope, projection_time({}))
+
+
 def activity(config_path, scope):
-    if (not isinstance(scope, dict) or set(scope) != set(ACTIVITY_FILTERS)
-            or any(not isinstance(values, list) or len(values) > 100 or any(
-                not isinstance(value, str) or not 1 <= len(value) <= 160 for value in values
-            ) for values in scope.values())):
-        raise ValueError('invalid Activity filters')
     config, database, _ = projection_config(config_path)
-    raw = read_snapshot(database)
-    observed_hook = raw.get('usage_source') == 'codex-hook'
-    now = projection_time(config)
-    saved_at = _observed_datetime(raw['generated_at'])
-    if saved_at is None:
-        raise ValueError('invalid Activity timestamp')
-    earliest = None
-    events = []
-    oldest = now - timedelta(hours=72)
-    metadata = _resolve_project_metadata(raw.get('__conversation_metadata', raw['conversations']), {})
-    owners = {str(row['id']) for row in metadata}
-    selected = {key: set(values) for key, values in scope.items() if values}
-    matching = {str(row['id']) for row in metadata
-                if all(row[key] in values for key, values in selected.items())}
-    for point in raw['__timeline']:
-        when = _observed_datetime(point['observed_at'])
-        owner = str(point['id'])
-        if when is None or when > now or owner not in owners:
-            continue
-        if earliest is None or when < earliest:
-            earliest = when
-        if when >= oldest:
-            total = int(point['input_tokens']) + int(point['output_tokens'])
-            events.append((when, total, point.get('reasoning_tokens'), owner in matching))
-
-    # Keep the latest saved positive evidence even when the test clock or an
-    # event's clock is ahead of the time recorded on the snapshot.
-    covered_until = min(now, max(saved_at, max((event[0] for event in events), default=saved_at)))
-    # Every resolution subdivides the same 72 one-hour slots.
-    end = now.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
-    start = end - timedelta(hours=72)
-    grids = {}
-    for resolution, minutes in ACTIVITY_RESOLUTIONS.items():
-        increment = timedelta(minutes=minutes)
-        count = (end - start) // increment
-        all_tokens = [0] * count
-        selected_tokens = [0] * count
-        all_reasoning = [0] * count
-        selected_reasoning = [0] * count
-        missing_reasoning = set()
-        matching_events = set()
-        for when, tokens, reasoning, matches in events:
-            if when >= start:
-                index = (when - start) // increment
-                all_tokens[index] += tokens
-                if reasoning is not None:
-                    all_reasoning[index] += reasoning
-                if matches:
-                    selected_tokens[index] += tokens
-                    matching_events.add(index)
-                    if reasoning is None:
-                        missing_reasoning.add(index)
-                    else:
-                        selected_reasoning[index] += reasoning
-        cells = []
-        for index, tokens in enumerate(selected_tokens):
-            first = start + index * increment
-            last = first + increment
-            if observed_hook:
-                known = index in matching_events
-                partial = known
-            else:
-                known = bool(all_tokens[index] or (earliest is not None and earliest < last and first < covered_until))
-                partial = known and (earliest > first or last > covered_until)
-            cells.append(dict(bucket=first.isoformat(), start=first.isoformat(), end=last.isoformat(),
-                              tokens=tokens if known else None,
-                              reasoning_tokens=selected_reasoning[index] if known and index not in missing_reasoning else None,
-                              partial=partial))
-        step = max(1, (max(all_tokens) + 3) // 4)
-        reasoning_step = max(1, (max(all_reasoning) + 3) // 4)
-        grids[resolution] = dict(minutes=minutes, current_bucket=cells[(now - start) // increment]['bucket'],
-                                 thresholds=[step, step * 2, step * 3],
-                                 reasoning_thresholds=[reasoning_step, reasoning_step * 2, reasoning_step * 3],
-                                 cells=cells)
-    return dict(generated_at=raw['generated_at'], collection_checked_at=raw.get('collection_checked_at'),
-                scope=scope, grids=grids)
+    return project_activity(read_snapshot(database), scope, projection_time(config))
 
 
-def full(config_path,query):
+def full(config_path,query, *, claude=False):
     q=query_record(query)
-    config, db, pricing = projection_config(config_path)
-    profile_bytes=read_small(pricing,MAX_PROFILE_BYTES);profile=validate_profile(json.loads(profile_bytes));raw=read_snapshot(db)
+    if claude:
+        from agent_usage_insights.claude_dashboard import claude_snapshot
+        config = {}
+    else:
+        config, db, pricing = projection_config(config_path)
+        profile_bytes=read_small(pricing,MAX_PROFILE_BYTES);profile=validate_profile(json.loads(profile_bytes));raw=read_snapshot(db)
     end=projection_time(config);evaluation_time=end;start=end-PERIOD_WINDOWS[q['period']][0]
     if q['start'] is not None:
         start=datetime.fromisoformat(q['start'].replace('Z','+00:00'));end=datetime.fromisoformat(q['end'].replace('Z','+00:00'))
@@ -224,10 +154,13 @@ def full(config_path,query):
     filters.update(evaluation_time=evaluation_time,limit='all',include_series_variants=True,include_breakdown_variants=True)
     if q['start'] is not None:filters.update(start=start.isoformat(),end=end.isoformat())
     if q['interval_minutes'] is not None:filters['interval_minutes']=q['interval_minutes']
-    projection=SnapshotProjection()
-    projection._compatibility=raw.get('compatibility',{'status':'unchecked'})
-    result=projection._filter(raw,profile,**filters)
-    if read_small(pricing,MAX_PROFILE_BYTES)!=profile_bytes:raise ValueError('pricing changed')
+    if claude:
+        raw, profile, result = claude_snapshot(Path(os.environ['RUNFACET_CLAUDE_PROJECTS']), os.getenv('RUNFACET_CLAUDE_ACCOUNT'), **filters)
+    else:
+        projection=SnapshotProjection()
+        projection._compatibility=raw.get('compatibility',{'status':'unchecked'})
+        result=projection._filter(raw,profile,**filters)
+        if not claude and read_small(pricing,MAX_PROFILE_BYTES)!=profile_bytes:raise ValueError('pricing changed')
     rows=result['conversations'];groups=[]
     for row in rows:
         if not row.get('group_root_thread_id'):groups.append([row])
@@ -300,6 +233,9 @@ def full(config_path,query):
     reply={k:result[k] for k in ('snapshot_id','generated_at','source_status','currency','priced_coverage','series_interval_minutes','series_breakdown','total_conversations','total_groups')}
     if 'collection_checked_at' in raw:
         reply['collection_checked_at'] = raw['collection_checked_at']
+    if claude:
+        canonical.update(source=profile.source, provenance=profile.provenance)
+        reply.update(usage_source='claude-code', claude_accounts=result['claude_accounts'], claude_rates=result['claude_rates'], claude_coverage=result['claude_coverage'])
     if result.get('usage_source') == 'codex-hook':
         diagnostics['usage_scope'] = 'observed_hook_usage'
         reply.update(usage_source=result['usage_source'],source_coverage=result['source_coverage'])
@@ -358,15 +294,16 @@ def encode_frames(reply):
 
 if __name__=='__main__':
     try:
-        if len(sys.argv)!=4 or sys.argv[1] not in ('snapshot', 'activity') or len(sys.argv[3].encode())>MAX_QUERY_BYTES:raise ValueError('invalid command')
+        if len(sys.argv)!=4 or sys.argv[1] not in ('snapshot', 'activity', 'claude-snapshot', 'claude-activity') or len(sys.argv[3].encode())>MAX_QUERY_BYTES:raise ValueError('invalid command')
         path, request = Path(sys.argv[2]), json.loads(sys.argv[3])
-        if sys.argv[1] == 'activity':
-            payload = json.dumps(activity(path, request), separators=(',', ':')).encode()
+        if sys.argv[1] in ('activity', 'claude-activity'):
+            payload = activity(path, request) if sys.argv[1] == 'activity' else claude_activity(request)
+            payload = json.dumps(payload, separators=(',', ':')).encode()
             if len(payload) > MAX_REPLY_BYTES:
                 raise AllUnavailable(4)
             sys.stdout.buffer.write(payload)
         else:
-            reply=full(path, request)
+            reply=full(path, request, claude=sys.argv[1]=='claude-snapshot')
             for frame in encode_frames(reply):sys.stdout.buffer.write(frame)
     except AllUnavailable as error:
         print('read-only-helper: all-bytes-limit',file=sys.stderr)

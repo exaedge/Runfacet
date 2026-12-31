@@ -2,9 +2,7 @@
 
 [RunfacetのREADME](../README.ja.md) · [English](SETUP.md)
 
-Runfacetは端末内のCodexと連携します。Macネイティブアプリでは、メニューバーから使用量を確認でき、Codexの利用枠の履歴も記録できます。補助機能としてローカルWebダッシュボードも利用できます。どちらも同じ形式のHook記録を読み込めます。
-
-<a name="mac-app"></a>
+Mac版とローカルWeb版では、[Claude Code（プレビュー）](#claude-code)と[Codex](#connect-codex)を切り替えて使用量を確認できます。
 
 ## Mac版
 
@@ -25,7 +23,7 @@ Runfacetは端末内のCodexと連携します。Macネイティブアプリで�
 ### 必要なもの
 
 - macOS 15以降のApple Silicon搭載Mac。
-- `PostModelRequest` Hookに対応するChatGPTデスクトップアプリのCodex、またはCodex CLI。Runfacetとの接続前にCodexの初期設定とサインインを済ませます。
+- Codexを使う場合は、`PostModelRequest` Hookに対応するChatGPTデスクトップアプリのCodex、またはCodex CLI。Runfacetとの接続前にCodexの初期設定とサインインを済ませます。
 
 配布パッケージにはPythonインタープリタとローカルの使用量処理用ヘルパーが含まれます。ソースからビルドする場合は[開発者ガイド](development/README.ja.md#build-from-source)を参照してください。
 
@@ -37,7 +35,7 @@ Runfacetは端末内のCodexと連携します。Macネイティブアプリで�
 2. ターミナルでZIPと対応するチェックサムファイルのあるディレクトリを開いて `shasum -a 256 -c Runfacet-*-macos-arm64.zip.sha256` を実行し、結果が `OK` であることを確認します。
 3. ZIPをダブルクリックして展開し、Finderで `Runfacet.app` を「アプリケーション」に移動します。
 4. 「アプリケーション」からRunfacetを開くとmacOSのメニューバーにアイコンが表示されます。Pythonは同梱済みのため、Python、Xcode、Node.jsを別途インストールする必要はありません。
-5. [Codexとの接続](#connect-codex)へ進みます。
+5. [Claude Code](#claude-code)または[Codexとの接続](#connect-codex)へ進みます。
 
 Mac版の配布パッケージはApple Siliconのネイティブ実行に必要なad hoc署名を使用しています。AppleのDeveloper ID署名・公証は付いていません。macOSで初回起動が拒否された場合、入手元とチェックサムを確認し、[Appleの案内](https://support.apple.com/ja-jp/102445)を参照してください。信頼できるダウンロードであれば、一度起動を試した後、「システム設定」→「プライバシーとセキュリティ」で該当アプリの起動を個別に許可できます。管理対象のMacでは許可できない場合があります。Gatekeeperの全体設定は変更しないでください。
 
@@ -56,11 +54,23 @@ Runfacetの管理下のセットアップでは、使用量を `~/Library/Applic
 
 <a name="usage-limits-and-activity"></a>
 
+<a name="claude-code"></a>
+
+### Claude Code（プレビュー）
+
+Mac版のフルダッシュボードまたはWeb版で「Claude Code」を選びます。CodexのHook登録は不要です。Claude Codeの利用後に更新すると、`~/.claude/projects` 内のセッションログから使用量を集計します。アカウントやワークスペースを特定できない履歴は「所属不明」にまとめます。
+
+ログ形式は非公式で、Claude Codeの更新によって一部の項目が取得できなくなる場合があります。
+
 ### 利用枠とアクティビティ
 
 Full Viewでアクティビティ（Activity）を開きます。Codex Usage Limitsには既存のChatGPTサインイン情報と、対応するローカルのCodex CLIが必要です。利用枠のデータを取得できない場合はCodex CLIをインストールまたは更新し、サインインしてRefreshを選択します。
 
-Enable 15-minute historyを使うと利用枠のバックグラウンド記録を開始できます。macOSが承認を求めた場合は「システム設定」のログイン項目を開き、Runfacetのバックグラウンド記録を許可します。取得できた観測値を時系列で記録するため、収集できなかった期間には欠測が生じる場合があります。週間グラフは同じアカウント・ワークスペース内でプランを変更しても履歴を保持し、変更を最初に検出した時点を示します。Stop recordingを選択するとバックグラウンド記録を停止できます。この機能はmacOSがアプリの署名識別情報とバックグラウンド登録を受け入れることに依存します。
+Enable 15-minute historyを選ぶと、現在のmacOSユーザー向けにRunfacetのバックグラウンド処理が登録されます。登録時と以後15分ごとに、サインイン済みのCodex CLIから利用枠情報を取得し、Application Supportフォルダ内の `Runfacet/Codex Usage Limits` に記録します。Runfacetのウィンドウやアプリを閉じていても動作します。macOSが承認を求めた場合は「システム設定」のログイン項目を開き、Runfacetのバックグラウンド記録を許可します。内部のサービス識別子は `ai.exaedge.runfacet.usage-limit-history.v4` で、macOSの画面にはアプリ名や署名の発行元が表示される場合があります。承認しない場合は自動記録が動作しませんが、Codexが利用できる状態であればRunfacetのRefreshから現在の利用枠を確認できます。アクティビティでStop recordingを選ぶと登録が解除され、以降のバックグラウンド記録が停止します。既存の履歴は残ります。
+
+利用枠を取得できなかった期間には欠測が生じる場合があります。週間グラフは同じアカウント・ワークスペース内でプランを変更しても履歴を保持し、変更を最初に検出した時点を示します。バックグラウンド記録はmacOSがアプリの署名識別情報と登録を受け入れることに依存します。
+
+Runfacetは、端末内の使用データの読み込み・集計やCodex Hookの記録時に、同梱のPythonヘルパーを起動します。ビルドによってアクティビティモニタでは `python3.13` または `Runfacet Helper` と表示される場合があります。登録・承認済みのCodex Hookは、Runfacetを終了しても解除されません。新規のHook記録を止めるには「設定」→「データとプライバシー」でDisconnect Codexを選ぶか、手動設定の場合はRunfacetのエントリだけを削除してください。
 
 Compactの既定の更新間隔は1分です。Refreshを右クリックして変更できます。Full Viewには期間、集計間隔、絞り込みなどの操作があります。「設定」→「表示」→「言語」で英語、日本語、ベトナム語、またはシステム言語を選べます。
 
@@ -175,6 +185,20 @@ Runfacetが管理する使用量の保存先はアプリ本体とは別の `~/Li
 - Codex Hookは保存済みの記録を最大72時間・50,000リクエスト試行まで読み直せます。記録されなかったリクエストや削除済みの記録は復元できません。
 - Session logsは元のログファイルが残っていて対応形式であれば読み直せます。表示対象は直近最大72時間です。
 - 利用枠履歴は保存済みの観測値に基づきます。過去の利用枠をCodexから遡って再取得することはできません。
+
+### Mac版データのバックアップと復元
+
+`~/Library/Application Support/Runfacet` をフォルダ単位で保持します。ここにはRunfacetが管理する使用量、料金・接続設定、利用枠履歴が保存されます（それぞれ存在する場合）。通常のアップデートやデータを保持するアンインストールでは、このフォルダがそのまま残ります。
+
+アンインストール前には、Activityで利用枠の記録を停止し、Prepare to Uninstallが表示される場合は保存済みの使用量と設定を保持する選択肢を選びます。手動で設定した場合はRunfacetの記録用Hookだけを外します。Runfacetを終了します。`Runfacet` フォルダを丸ごと、他のユーザーがアクセスできないバックアップ先へコピーします。手動で設定した外部の収集ファイル・料金ファイルやCodexの元のSession logsは、設定済みの保存先で個別に保持してください。このフォルダにはmacOSのアプリ設定のすべてやCodexのチャット本体は含まれません。
+
+同じmacOSユーザーアカウントでバックアップを復元するには、次の手順に従います。
+
+1. Runfacetの利用枠の記録を停止し、アプリを終了します。
+2. Finderの「移動」→「フォルダへ移動」で `~/Library/Application Support/` を開きます。保存した `Runfacet` フォルダを、フォルダ構造とアクセス権を維持したまま元の場所へコピーします。すでに新しいデータがある場合は、上書きする前に別途退避します。データベースや履歴ファイルを個別に混ぜないでください。
+3. Runfacetを元の場所へ再インストールして起動し、必要に応じてCodexに再接続し、CodexでHookの信頼を確認します。利用枠を記録する場合は記録を有効にし、次の記録が取得できることを確認します。
+
+管理データには絶対パスの参照が含まれるため、この手順は同じアカウントと保存先への復元を対象とします。別のmacOSユーザーやMacへの移行は、別途設定と動作確認が必要です。
 
 <a name="managing-local-data"></a>
 
