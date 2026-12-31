@@ -5542,7 +5542,7 @@
   ],
   "metadata": {
     "component": {
-      "bom-ref": "pkg:pypi/agent-usage-insights@0.3.5",
+      "bom-ref": "pkg:pypi/agent-usage-insights@0.3.6",
       "licenses": [
         {
           "license": {
@@ -5551,14 +5551,14 @@
         }
       ],
       "name": "agent-usage-insights",
-      "purl": "pkg:pypi/agent-usage-insights@0.3.5",
+      "purl": "pkg:pypi/agent-usage-insights@0.3.6",
       "type": "application",
-      "version": "0.3.5"
+      "version": "0.3.6"
     },
     "properties": [
       {
         "name": "agent-usage-insights:uv-lock-sha256",
-        "value": "68040076187f756350723d1b32b54304190223c02b9882345f92cb2dbaf5fd4e"
+        "value": "d3491421d7e51417587202815efe273727ef6144e943ec0143441cb0ce6090b2"
       },
       {
         "name": "agent-usage-insights:pnpm-lock-sha256",
@@ -5570,7 +5570,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:e13e47f5-7016-5390-83f0-88db09f5937d",
+  "serialNumber": "urn:uuid:503ac6a8-1bfa-5af9-ac02-1a10bdb074c4",
   "specVersion": "1.5",
   "version": 1
 }

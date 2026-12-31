@@ -26,8 +26,8 @@ export async function getSnapshot(query: QueryState, includeChartVariants = fals
   if (!response.ok) throw new SnapshotHttpError(response.status);
   return response.json() as Promise<Snapshot>;
 }
-export async function getSavedSnapshotStatus(source?: UsageSource): Promise<{ snapshot_id: string | null; collection_checked_at?: string | null }> {
-  const response = await fetch(sourceUrl("/api/v1/snapshot-status", source), { cache: "no-store" });
+export async function getSavedSnapshotStatus(source?: UsageSource, account?: string): Promise<{ snapshot_id: string | null; collection_checked_at?: string | null }> {
+  const response = await fetch(sourceUrl("/api/v1/snapshot-status", source) + (account ? "&claude_account=" + encodeURIComponent(account) : ""), { cache: "no-store" });
   if (!response.ok) throw new Error(`Saved snapshot unavailable (${response.status})`);
   return response.json();
 }

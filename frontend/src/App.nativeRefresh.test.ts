@@ -39,7 +39,14 @@ const hooks = vi.hoisted(() => {
   };
 });
 vi.mock("react", async (importOriginal) => ({ ...await importOriginal<typeof import("react")>(), ...hooks }));
-import App from "./App";
+import App, { unassignedLabel } from "./App";
+
+it("localizes unassigned by preferred supported language", () => {
+  expect(unassignedLabel(["de", "ja-JP"])).toBe("所属不明");
+  expect(unassignedLabel(["vi-VN"])).toBe("Chưa xác định");
+  expect(unassignedLabel(["en-US", "vi"])).toBe("Unassigned");
+  expect(unassignedLabel([])).toBe("Unassigned");
+});
 
 type Node = ReactElement<Record<string, any>>;
 function nodes(tree: ReactNode): Node[] {
@@ -89,7 +96,7 @@ describe("Full refresh controls and managed native notifications", () => {
       localStorage: { getItem: () => null, setItem: vi.fn() },
       addEventListener: target.addEventListener.bind(target), removeEventListener: target.removeEventListener.bind(target),
     });
-    vi.stubGlobal("document", { documentElement: { dataset: {} }, activeElement: null, querySelectorAll: () => [], visibilityState: "visible",
+    vi.stubGlobal("document", { documentElement: { dataset: {} }, activeElement: null, querySelector: () => null, querySelectorAll: () => [], visibilityState: "visible",
       addEventListener: target.addEventListener.bind(target), removeEventListener: target.removeEventListener.bind(target) });
     vi.stubGlobal("HTMLElement", class {});
     vi.stubGlobal("fetch", vi.fn((url: string) => new Promise<Response>((resolve, reject) => requests.push({ url, resolve, reject }))));
@@ -110,6 +117,82 @@ describe("Full refresh controls and managed native notifications", () => {
     expect(snapshot(tree).snapshot_id).toBe("three-hours");
     expect(window.location.search).toContain("period=3h");
     expect(requests).toHaveLength(2);
+  });
+
+  it("keeps workspace selection through period changes and clears it when leaving Claude", async () => {
+    window.location.search = "?period=3d";
+    const data_sources: Snapshot["data_sources"] = {
+      default: "codex-hook", available: ["codex-hook", "claude-code"],
+    };
+    const choices = ["a-1", "a-2", "unassigned"].map(id => ({ id, label: id, current: id === "a-1", last_seen: null }));
+    const account = (selected: string) => ({ usage_source: "claude-code" as const, data_sources,
+      claude_accounts: { selected, choices } });
+    const agent = (label: string) => nodes(tree).find(node => node.type === "button" && text(node) === label)!;
+    const select = () => nodes(tree).find(node => node.props.className === "claude-account")!;
+    const params = () => new URL(requests.at(-1)!.url, "http://synthetic.invalid").searchParams;
+    await render();
+    await respond(0, "hook", { usage_source: "codex-hook", data_sources });
+    agent("Claude Code").props.onClick();
+    await render();
+    await respond(1, "first", account("a-1"));
+    expect(select().props.value).toBe("a-1");
+    select().props.onChange({ target: { value: "a-2" } });
+    await render();
+    expect(params().get("claude_account")).toBe("a-2");
+    expect(nodes(tree).some(node => node.props.kind === "total")).toBe(false);
+    await respond(requests.length - 1, "second", account("a-2"));
+    expect(select().props.value).toBe("a-2");
+    await period("1h");
+    expect(params().get("claude_account")).toBe("a-2");
+    await respond(requests.length - 1, "short", account("a-2"));
+    select().props.onChange({ target: { value: "unassigned" } });
+    await render();
+    expect(params().get("claude_account")).toBe("unassigned");
+    await respond(requests.length - 1, "unknown", account("unassigned"));
+    agent("Codex").props.onClick();
+    await render();
+    expect(params().has("claude_account")).toBe(false);
+    expect(select()).toBeUndefined();
+  });
+
+  it("switches agents without leaking filters, previous snapshots or late responses", async () => {
+    window.location.search = "?period=3h&model=synthetic&project=example&reasoning=high&metric=cost";
+    const data_sources: Snapshot["data_sources"] = {
+      default: "codex-hook", available: ["session-jsonl", "codex-hook", "claude-code"],
+    };
+    const agent = (label: string) => nodes(tree).find((node) => node.type === "button" && text(node) === label)!;
+    const params = (index: number) => new URL(requests[index].url, "http://synthetic.invalid").searchParams;
+    await render();
+    await respond(0, "hook", { usage_source: "codex-hook", data_sources });
+    expect(agent("Codex").props["aria-pressed"]).toBe(true);
+    await period("1h");
+    agent("Claude Code").props.onClick();
+    await render();
+    expect(Object.fromEntries(params(2))).toMatchObject({ period: "1h", usage_source: "claude-code", metric: "tokens" });
+    for (const key of ["project", "model", "reasoning", "page"]) expect(params(2).has(key)).toBe(false);
+    expect(nodes(tree).some((node) => node.props.kind === "total")).toBe(false);
+    await respond(2, "claude", {
+      usage_source: "claude-code", data_sources, priced_coverage: 0,
+      stats: { ...fixture.stats, pricing_coverage: 0, estimated_cost: null },
+      claude_coverage: { responses: 11, responses_with_reasoning: 8 },
+    });
+    await respond(1, "late-hook", { usage_source: "codex-hook", data_sources });
+    expect(snapshot(tree).snapshot_id).toBe("claude");
+    expect(text(tree)).toContain("8 of 11 responses");
+    expect(text(tree)).toContain("Session logs (unofficial)");
+    expect(text(tree)).toContain("Recent median");
+    expect(text(tree)).not.toContain("Pricing settings");
+    expect(agent("Cost").props.disabled).toBe(true);
+    expect(text(tree)).toContain("Estimated costUnavailable");
+    agent("Codex").props.onClick();
+    await render();
+    expect(params(3).has("usage_source")).toBe(false);
+    expect(params(3).get("period")).toBe("1h");
+    requests[3].reject(new Error("Synthetic failure"));
+    await render();
+    expect(text(tree)).toContain("Synthetic failure");
+    expect(text(tree)).not.toContain("8 of 11 responses");
+    expect(nodes(tree).some((node) => node.props.kind === "total")).toBe(false);
   });
 
   it("requests the chosen source for the same 3h view and identifies a previous snapshot on failure", async () => {

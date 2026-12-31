@@ -290,6 +290,169 @@ final class NativeFullTests: XCTestCase {
         XCTAssertEqual(labelDates.last, start.addingTimeInterval(3 * 3600))
         XCTAssertEqual(fullUTCTime("2026-11-28T10:00:45.456+09:00"), "2026-11-28 01:00:45")
     }
+    func testClaudeSelectionRetainsTabAndPeriodAndDiscardsSourceState() async throws {
+        let helper = SyntheticCompactHelper(root: URL(fileURLWithPath: "/synthetic"), readOnly: true)
+        var calls = 0
+        let model = NativeFullModel(helper: helper) { query in
+            calls += 1
+            let data = try self.fixtureData(query)
+            var record = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+            if calls == 2 {
+                record["usage_source"] = "claude-code"
+                record["claude_coverage"] = ["responses": 4, "responses_with_reasoning": 1]
+            }
+            return try JSONDecoder().decode(FullSnapshot.self, from: JSONSerialization.data(withJSONObject: record))
+        }
+        defer { model.stop() }
+        XCTAssertFalse(model.isClaude)
+        model.destination = "Tasks"
+        model.query = FullQuery(start: "2026-12-01", end: "2026-12-02", metric: .cost,
+                                project: ["Synthetic"], search: "old", selected_id: "old", expanded_ids: ["old"])
+        model.open()
+        await settle { model.snapshot != nil && !model.pending }
+        model.hiddenSeries = ["old"]
+        model.selectClaude(true)
+        XCTAssertNil(model.snapshot)
+        XCTAssertEqual(model.destination, "Tasks")
+        XCTAssertEqual(model.query.start, "2026-12-01")
+        XCTAssertEqual(model.query.end, "2026-12-02")
+        XCTAssertEqual(model.query.metric, .tokens)
+        XCTAssertTrue(model.query.project.isEmpty && model.query.search.isEmpty && model.hiddenSeries.isEmpty)
+        XCTAssertNil(model.query.selected_id)
+        XCTAssertTrue(model.query.expanded_ids.isEmpty)
+        await settle { model.dataSource == .claudeCode && !model.pending }
+        XCTAssertEqual(model.snapshot?.claude_coverage?.responses_with_reasoning, 1)
+        model.selectClaude(false)
+        await settle { model.snapshot?.dataSource == .sessionLogs && !model.pending }
+        XCTAssertEqual(calls, 3)
+    }
+
+    func testUnassignedAccountLabel() {
+        let unknown = ClaudeAccounts.Choice(id: "unassigned", label: "Unassigned", current: false, last_seen: nil)
+        let known = ClaudeAccounts.Choice(id: "a-1", label: "Unassigned", current: true, last_seen: nil)
+        XCTAssertEqual(FullLanguage.ja.accountLabel(known), known.label)
+        XCTAssertEqual(FullLanguage.en.accountLabel(unknown), "Unassigned")
+        // SwiftPM tests run without the installed app's language bundles.
+        if Bundle.main.url(forResource: "ja", withExtension: "lproj") != nil {
+            XCTAssertEqual(FullLanguage.ja.accountLabel(unknown), "所属不明")
+            XCTAssertEqual(FullLanguage.vi.accountLabel(unknown), "Chưa xác định")
+        }
+    }
+
+    func testClaudeAccountHeaderAtTwoWidths() async throws {
+        guard let output = ProcessInfo.processInfo.environment["RUNFACET_ACCOUNT_CAPTURE"] else {
+            throw XCTSkip("synthetic selector rendering requires an output directory")
+        }
+        _ = NSApplication.shared
+        let helper = SyntheticCompactHelper(root: URL(fileURLWithPath: "/synthetic"), readOnly: true)
+        let suite = "runfacet-pair-" + UUID().uuidString
+        let prefs = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { prefs.removePersistentDomain(forName: suite) }
+        let coordinator = UsageCoordinator(syntheticHelper: helper, preferences: prefs)
+        let model = NativeFullModel(helper: helper, loader: { q in
+            var record = try XCTUnwrap(JSONSerialization.jsonObject(with: self.fixtureData(q)) as? [String: Any])
+            record["usage_source"] = "claude-code"
+            record["claude_accounts"] = [
+                "selected": "1a2b3c000000000000000000-123456000000000000000000",
+                "choices": [
+                    ["id": "1a2b3c000000000000000000-123456000000000000000000", "label": "developer@example.com · Studio · 123456", "current": true],
+                    ["id": "1a2b3c000000000000000000-789def000000000000000000", "label": "Account 1a2b3c · Workspace 789def", "current": false],
+                    ["id": "unassigned", "label": "Unassigned", "current": false]
+                ]
+            ]
+            return try JSONDecoder().decode(FullSnapshot.self, from: JSONSerialization.data(withJSONObject: record))
+        })
+        defer { model.stop() }
+        model.selectClaude(true)
+        model.open()
+        await settle { model.snapshot?.claude_accounts?.selected == "1a2b3c000000000000000000-123456000000000000000000" && !model.pending }
+        for (width, page) in [(1000, "Overview"), (1440, "Overview"), (1000, "Tasks")] {
+            model.destination = page
+            let size = NSRect(x: 0, y: 0, width: width, height: 800)
+            let window = NSWindow(contentRect: size, styleMask: .titled, backing: .buffered, defer: false)
+            window.isReleasedWhenClosed = false
+            defer { window.close() }
+            let host = NSHostingView(rootView: NativeFullView(model: model, coordinator: coordinator)
+                .frame(width: size.width, height: size.height).defaultAppStorage(prefs))
+            window.contentView = host
+            host.layoutSubtreeIfNeeded()
+            try await Task.sleep(for: .milliseconds(240))
+            host.layoutSubtreeIfNeeded()
+            let bitmap = try XCTUnwrap(host.bitmapImageRepForCachingDisplay(in: host.bounds))
+            host.cacheDisplay(in: host.bounds, to: bitmap)
+            let image = try XCTUnwrap(bitmap.representation(using: .png, properties: [:]))
+            try image.write(to: URL(fileURLWithPath: output).appendingPathComponent("workspace-\(page)-\(width).png"))
+        }
+    }
+
+    func testClaudeWorkspaceSwitchClearsSelectionAndIgnoresLateResults() async throws {
+        let helper = SyntheticCompactHelper(root: URL(fileURLWithPath: "/synthetic"), readOnly: true)
+        var calls = 0
+        var pending: CheckedContinuation<Void, Never>?
+        let model = NativeFullModel(helper: helper) { query in
+            calls += 1
+            let number = calls
+            if number == 1 || number == 5 { return try self.fixture(query) }
+            if number == 3 { await withCheckedContinuation { pending = $0 } }
+            let selected = number == 2 ? "a-1" : number == 3 ? "a-2" : "unassigned"
+            let data = try self.fixtureData(query, tokens: number * 100)
+            var record = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+            record["usage_source"] = "claude-code"
+            record["claude_accounts"] = [
+                "selected": selected,
+                "choices": ["a-1", "a-2", "unassigned"].map {
+                    ["id": $0, "label": $0, "current": $0 == "a-1"] as [String: Any]
+                }
+            ]
+            return try JSONDecoder().decode(FullSnapshot.self, from: JSONSerialization.data(withJSONObject: record))
+        }
+        defer { model.stop() }
+        model.open()
+        await settle { model.snapshot != nil && !model.pending }
+        model.selectClaude(true)
+        await settle { model.claudeAccounts?.selected == "a-1" && !model.pending }
+        model.selectClaude(true, account: "a-2")
+        XCTAssertNil(model.snapshot)
+        await settle { pending != nil }
+        model.selectClaude(true, account: "unassigned")
+        pending?.resume()
+        await settle { model.snapshot?.claude_accounts?.selected == "unassigned" && !model.pending }
+        XCTAssertEqual(model.claudeAccounts?.selected, "unassigned")
+        XCTAssertEqual(calls, 4)
+        model.selectClaude(false)
+        XCTAssertNil(model.claudeAccounts)
+        await settle { model.snapshot?.dataSource == .sessionLogs && !model.pending }
+    }
+
+    func testClaudeSelectionRejectsLateCodexResultAndIsolatesActivity() async throws {
+        let helper = SyntheticCompactHelper(root: URL(fileURLWithPath: "/synthetic"), readOnly: true)
+        var pending: CheckedContinuation<FullSnapshot, Error>?
+        var calls = [FullQuery]()
+        let model = NativeFullModel(helper: helper, activityLoader: { _ in
+            XCTFail("Claude Code should never load Codex Activity")
+            throw SyntheticCompactHelper.Failure.invalidReply
+        }) { query in
+            calls.append(query)
+            if calls.count == 1 {
+                return try await withCheckedThrowingContinuation { pending = $0 }
+            }
+            return try self.fixture(query)
+        }
+        defer { model.stop() }
+        model.open()
+        await settle { pending != nil }
+        model.selectClaude(true)
+        pending?.resume(returning: try fixture(calls[0]))
+        await settle { calls.count == 2 && !model.pending }
+        XCTAssertNil(model.snapshot)
+        model.destination = "Activity"
+        model.refresh()
+        model.tick()
+        await settle { !model.activityPending }
+        XCTAssertFalse(model.activityPending)
+        XCTAssertEqual(calls.count, 2)
+    }
+
     func testFormatRecognitionRequiresSavedSessionScan() throws {
         let stamp = "2026-12-12T00:00:00Z"
         func snapshot(_ source: FullUsageSource, _ format: [String: Any]) throws -> FullSnapshot {

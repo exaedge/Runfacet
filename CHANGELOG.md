@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.3.6
+
+- Switch between Codex and Claude Code (preview) in the Mac and Web dashboards. Claude Code usage comes from local session logs.
+- Check for pricing catalog updates for both agents on Mac, review changes and apply them in the app.
+
+Using Claude Code? [Tell us on GitHub](https://github.com/exaedge/Runfacet/issues/new) what helped and where the numbers looked off. Please leave out transcripts, logs and email addresses.
+
 ## 0.3.5 · Initial release
 
 - Native macOS dashboard and menu-bar Compact view for Codex usage.

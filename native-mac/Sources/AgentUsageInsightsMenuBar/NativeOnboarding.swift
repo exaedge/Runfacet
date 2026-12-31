@@ -15,6 +15,11 @@ struct ManagedHookLocation {
             let fixture = bundle.bundleURL.deletingLastPathComponent().appendingPathComponent("onboarding-fixture")
             return Self(root: fixture.appendingPathComponent("data"), codexHome: fixture.appendingPathComponent("codex"), telemetryLog: nil)
         }
+        return local()
+    }
+
+    // Also used by the installed dashboard for pricing only. No hook registration.
+    static func local() -> Self? {
         let manager = FileManager.default
         guard let support = manager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else { return nil }
         let environment = ProcessInfo.processInfo.environment
@@ -365,10 +370,10 @@ struct NativeHelpView: View {
             Text("Installed version \(version) (Build \(build))").foregroundStyle(palette.muted)
         }
         VStack(alignment: .leading, spacing: 6) {
-            Text("0.3.5 · Dec 15, 2026").font(.headline).accessibilityAddTraits(.isHeader)
-            Text("Conversations offers pages of 25, 50, or 100 rows.")
+            Text("0.3.6").font(.headline).accessibilityAddTraits(.isHeader)
+            Text("Claude Code (preview) reads usage from local session logs.")
                 .foregroundStyle(palette.muted)
-            Text("In Conversations, alternating backgrounds end at the last displayed row.")
+            Text("Check for pricing updates and review changes before applying them.")
                 .foregroundStyle(palette.muted)
         }
         if let url = Self.releaseNotesURL {

@@ -1,4 +1,4 @@
-export type UsageSource = "session-jsonl" | "codex-hook";
+export type UsageSource = "session-jsonl" | "codex-hook" | "claude-code";
 export interface DataSources { default: UsageSource; available: UsageSource[]; }
 export type Metric = "tokens" | "cost";
 export type Period = "30m" | "1h" | "3h" | "12h" | "24h" | "3d" | "7d" | "30d" | "90d";
@@ -96,6 +96,9 @@ export interface Conversation {
 export interface Snapshot {
   usage_source?: UsageSource;
   data_sources?: DataSources;
+  claude_accounts?: { selected: string; choices: Array<{ id: string; label: string; current: boolean; last_seen: string | null }> };
+  claude_rates?: Array<{ model: string; input: number; cached_input: number; cache_write: number; cache_write_1h: number; output: number }>;
+  claude_coverage?: { responses: number; responses_with_reasoning: number };
   background_collection?: boolean;
   collection_checked_at?: string | null;
   snapshot_id: string; generated_at: string; source_status: string; currency: string; priced_coverage: number;
@@ -111,12 +114,12 @@ export interface Snapshot {
   series_variants?: Record<Breakdown, Snapshot["series_groups"]>;
   breakdown: Array<{ key: string; label: string; tokens: number; cost: number; priced_tokens?: number; pricing_coverage?: number; cost_partial?: boolean }>;
   breakdown_variants?: Record<Breakdown, Snapshot["breakdown"]>;
-  stats: { sessions: number; total_tokens: number; today_tokens: number; estimated_cost: number; priced_tokens?: number; pricing_coverage?: number; cost_partial?: boolean; cache_hit_rate: number | null; incomplete_sessions: number; incomplete_conversations?: number };
+  stats: { sessions: number; total_tokens: number; today_tokens: number; estimated_cost: number | null; priced_tokens?: number; pricing_coverage?: number; cost_partial?: boolean; cache_hit_rate: number | null; incomplete_sessions: number; incomplete_conversations?: number };
   filter_options: { projects: string[]; models: string[]; model_last_used_at?: Record<string, string | null>; reasoning: string[] };
   conversations: Conversation[]; total_conversations: number; total_groups?: number; findings: string[];
   conversation_page?: number; conversation_pages?: number;
 }
-export interface QueryState { period: Period; start: string; end: string; interval_minutes?: number; metric: Metric; breakdown: Breakdown; series_breakdown: SeriesBreakdown; project: string[]; model: string[]; reasoning: string[]; sort: keyof Conversation; direction: Direction; limit: Limit; page?: number; }
+export interface QueryState { claude_account?: string; period: Period; start: string; end: string; interval_minutes?: number; metric: Metric; breakdown: Breakdown; series_breakdown: SeriesBreakdown; project: string[]; model: string[]; reasoning: string[]; sort: keyof Conversation; direction: Direction; limit: Limit; page?: number; }
 
 export interface ModelRate { input: number; cached_input: number; cache_write: number; output: number; }
 export interface PricingProfile { schema_version: number; profile_version: string; currency: string; effective_from: string; model_rates: Record<string, ModelRate>; }

@@ -2,6 +2,8 @@
 
 ## Read
 
+Claude Code (preview) reads usage from local session logs. The account picker may display your email and organization from `~/.claude.json`. Check those labels before sharing screenshots.
+
 The default Codex Hook receives `PostModelRequest` events. Runfacet keeps the receipt time, request kind and status, model, token counters, project folder basename and hashed identifiers needed to group recorded usage. Optional local OpenTelemetry supplies reasoning effort when matching evidence is available.
 
 The optional Session logs adapter reads local session JSONL files in read-only mode. It accepts only known `session_meta`, `turn_context`, and token-count, token-usage and compaction event envelopes. It accepts only the identifiers, project display name, model, allowlisted `model_provider` value, reasoning effort, timestamps, token counters, and compaction metadata required by the dashboard and conversation health. Unknown provider strings are discarded. The provider label is not treated as proof of a local or hosted execution endpoint.
@@ -46,11 +48,11 @@ stored or returned.
 
 ## Network
 
-Ordinary usage recording, analysis and dashboard refresh make no external requests. The Web dashboard update-check endpoint responds locally. The optional Mac allowance feature uses the local Codex CLI and its existing sign-in to request allowance and credit information; that operation may communicate with OpenAI.
+Ordinary usage recording, analysis and dashboard refresh make no external requests. The Web dashboard update-check endpoint responds locally. The optional Mac allowance feature uses the local Codex CLI and its existing sign-in to request allowance and credit information; that operation may communicate with OpenAI. The Mac app contacts GitHub when you check for pricing catalog updates. Automatic checks are off by default.
 
 ## Cost estimates
 
-Cost is an API-equivalent estimate based on a versioned price table. It is not an OpenAI invoice and does not represent ChatGPT or Codex subscription usage.
+Cost is an API-equivalent estimate based on a versioned price table. It is not an OpenAI or Anthropic invoice and does not represent ChatGPT or Codex subscription usage.
 
 <a name="public-issue-and-release-boundary"></a>
 

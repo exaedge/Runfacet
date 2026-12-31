@@ -9,6 +9,8 @@ struct SyntheticCompactHelper: Sendable {
     var readOnly = false
     var config: URL? = nil
 
+    var claudeCode = false
+    var claudeAccount: String?
     var provider: ReadOnlyHelperProvider? = nil
 
     func snapshot(_ command: Command, query: CompactHelperQuery? = nil) async throws -> UsageSnapshot {
@@ -40,12 +42,12 @@ struct SyntheticCompactHelper: Sendable {
     }
 
     func full(_ query: FullQuery, background: Bool = false, probingSource: Bool = false) async throws -> FullSnapshot {
-        guard readOnly, let config else { throw Failure.missingConfig }
+        guard readOnly, claudeCode || config != nil else { throw Failure.missingConfig }
         let encoded = try JSONEncoder().encode(query)
         guard encoded.count <= 64 * 1024 else { throw Failure.invalidReply }
         let data: Data
-        do { data = try await request(script: "full_read_only_helper.py", command: .snapshot,
-                                     arguments: [config.path, String(decoding: encoded, as: UTF8.self)],
+        do { data = try await request(script: "full_read_only_helper.py", command: claudeCode ? "claude-snapshot" : "snapshot",
+                                     arguments: [config?.path ?? "", String(decoding: encoded, as: UTF8.self)],
                                      limit: 128 * 1024 * 1024, surface: probingSource ? .sourceSwitch : .full, background: background, revision: query.revision)
         } catch Failure.exit(3) { throw Failure.allRowsLimit }
           catch Failure.exit(4) { throw Failure.allBytesLimit }
@@ -56,11 +58,11 @@ struct SyntheticCompactHelper: Sendable {
     }
 
     func activity(_ scope: FullActivityScope, background: Bool, revision: Int) async throws -> FullActivitySnapshot {
-        guard readOnly, let config else { throw Failure.missingConfig }
+        guard readOnly, claudeCode || config != nil else { throw Failure.missingConfig }
         let encoded = try JSONEncoder().encode(scope)
         guard encoded.count <= 64 * 1024 else { throw Failure.invalidReply }
-        let data = try await request(script: "full_read_only_helper.py", command: .activity,
-                                     arguments: [config.path, String(decoding: encoded, as: UTF8.self)],
+        let data = try await request(script: "full_read_only_helper.py", command: claudeCode ? "claude-activity" : "activity",
+                                     arguments: [config?.path ?? "", String(decoding: encoded, as: UTF8.self)],
                                      limit: 512 * 1024, surface: .activity, background: background, revision: revision)
         return try JSONDecoder().decode(FullActivitySnapshot.self, from: data)
     }
@@ -71,6 +73,13 @@ struct SyntheticCompactHelper: Sendable {
         let data = try await request(script: "managed_hook.py", command: action,
                                      arguments: arguments, limit: 16 * 1024, surface: .collection)
         return try JSONDecoder().decode(ManagedHookReply.self, from: data)
+    }
+
+    func managedPricing(_ action: String, location: ManagedHookLocation, input: Data? = nil) async throws -> ManagedPricingReply {
+        let data = try await request(script: "managed_pricing.py", command: action,
+                                     arguments: [location.root.path], limit: 1024 * 1024,
+                                     surface: .pricing, input: input)
+        return try JSONDecoder().decode(ManagedPricingReply.self, from: data)
     }
 
     private func request(script: String, command: Command, arguments: [String], limit: Int,
@@ -89,6 +98,11 @@ struct SyntheticCompactHelper: Sendable {
             child.arguments! += arguments
             child.currentDirectoryURL = root
             child.environment = ["HOME": root.path, "CODEX_HOME": root.path]
+            if command == "claude-snapshot" || command == "claude-activity" {
+                child.environment?["RUNFACET_CLAUDE_ACCOUNT"] = claudeAccount
+                child.environment?["RUNFACET_CLAUDE_PROJECTS"] = FileManager.default.homeDirectoryForCurrentUser
+                    .appendingPathComponent(".claude/projects").path
+            }
             let stdinPipe = input == nil ? nil : Pipe()
             if let stdinPipe { child.standardInput = stdinPipe } else { child.standardInput = FileHandle.nullDevice }
             child.standardError = FileHandle.nullDevice

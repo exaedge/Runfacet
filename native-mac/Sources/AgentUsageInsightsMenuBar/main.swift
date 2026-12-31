@@ -80,6 +80,17 @@ final class UsageCoordinator: ObservableObject {
         if isCollectionMode || managedHook != nil { model.onManualRefresh = { [weak self] in self?.refresh(source: .full) } }
         return model
     }()
+    lazy var pricingUpdater: NativePricingUpdater? = {
+        guard let helper = syntheticHelper else { return nil }
+        let installed = Bundle.main.object(forInfoDictionaryKey: "AUIInstalledReadOnlyConfig") as? Bool == true
+        guard let location = managedHook ?? (installed ? ManagedHookLocation.local() : nil) else { return nil }
+        return NativePricingUpdater(helper: helper, location: location, preferences: preferences) { [weak self] in
+            guard let self else { return }
+            self.nativeFull?.tick()
+            guard self.managedReady else { return }
+            self.requestReadOnly(background: false)
+        }
+    }()
     private var fullModelPaletteKey: String?
     private var fullModelPalette: [String: String] = [:]
     private var fullProjectPaletteKey: String?
@@ -178,6 +189,7 @@ final class UsageCoordinator: ObservableObject {
 
     func terminateCollection() async {
         terminating = true
+        pricingUpdater?.stop()
         liveTimer?.invalidate(); liveTimer = nil
         projectionGeneration += 1
         nativeFull?.stop()
@@ -187,6 +199,7 @@ final class UsageCoordinator: ObservableObject {
             await helperProvider.cancelQueued(surface: .full, olderThan: Int.max)
             await helperProvider.cancelQueued(surface: .activity, olderThan: Int.max)
             await helperProvider.cancelQueued(surface: .collection, olderThan: Int.max)
+            await helperProvider.cancelQueued(surface: .pricing, olderThan: Int.max)
         }
         await collectionOwner?.terminate()
         // Drain the shared lane before AppKit replies to quit. Any active
@@ -210,7 +223,10 @@ final class UsageCoordinator: ObservableObject {
             managedBusy = true
             managedNotice = nil
         }
-        if action == "uninstall" || action == "uninstall-delete" { managedPaused = true }
+        if action == "uninstall" || action == "uninstall-delete" {
+            managedPaused = true
+            pricingUpdater?.suspend()
+        }
         Task {
             defer {
                 managedRefreshRunning = false
@@ -224,6 +240,7 @@ final class UsageCoordinator: ObservableObject {
                 let result = try await helper.managedHook(action, location: location)
                 if let error = result.error {
                     managedPaused = false
+                    pricingUpdater?.resume()
                     managedIssue = error
                     // A deletion can fail after a prior file was removed. Revalidate
                     // the saved snapshot before displaying it again.
@@ -243,6 +260,7 @@ final class UsageCoordinator: ObservableObject {
                     return
                 }
                 managedPaused = false
+                pricingUpdater?.resume()
                 if action == "connect" || action == "disconnect" { managedFirst = nil }
                 if action == "disconnect" { managedNotice = "Codex disconnected. Saved usage and settings were kept." }
                 managedState = result.state
@@ -269,6 +287,7 @@ final class UsageCoordinator: ObservableObject {
                 }
             } catch {
                 managedPaused = false
+                pricingUpdater?.resume()
                 managedIssue = "Could not run the local helper. Check the installation and try again."
             }
         }
@@ -309,6 +328,7 @@ final class UsageCoordinator: ObservableObject {
 
     func start(scheduleTimer: Bool = true) {
         guard !terminating else { return }
+        if scheduleTimer { pricingUpdater?.start() }
         if isReadOnlyHelper {
             if managedHook != nil { startManagedWaitTimer() }
             else if status == "Loading", !isCollectionMode || syntheticHelper?.config != nil { requestReadOnly(background: true) }

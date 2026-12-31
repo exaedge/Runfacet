@@ -1,5 +1,12 @@
 # リリースノート
 
+## 0.3.6
+
+- Claude Code（プレビュー）に対応。Mac版とWeb版でエージェントを切り替え、ローカルのセッションログから使用量を確認できます。
+- Mac版でCodexとClaude Codeの料金カタログの更新を確認し、変更内容を確認して適用できるようになりました。
+
+Claude Codeをお使いの方へ。表示された使用量は実感と合っていましたか？ 役に立った点や、集計に違和感があった場面をぜひ[GitHub Issues](https://github.com/exaedge/Runfacet/issues/new)で教えてください。会話本文やログ、メールアドレスは掲載しないでください。
+
 [English](CHANGELOG.md)
 
 ## 0.3.5 · 初回リリース
