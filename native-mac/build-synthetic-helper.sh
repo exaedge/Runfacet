@@ -40,7 +40,10 @@ test -f "$python_dir/lib/libpython3.13.dylib"
 test "$("$python_dir/bin/python3.13" -I -B -c 'import sys; print(sys.version.split()[0])')" = 3.13.11
 test ! -e "$app" && test ! -L "$app"
 scratch="$out_dir/swift-build"
-swift build --package-path "$native_dir" --scratch-path "$scratch" -c release --product AgentUsageInsightsMenuBar >&2
+swift build --package-path "$native_dir" --scratch-path "$scratch" -c release \
+    -Xswiftc -file-prefix-map -Xswiftc "$native_dir=." \
+    -Xswiftc -file-prefix-map -Xswiftc "$scratch=./.build" \
+    -Xlinker -S --product AgentUsageInsightsMenuBar >&2
 bin=$(swift build --package-path "$native_dir" --scratch-path "$scratch" -c release --show-bin-path)
 
 stage=$(mktemp -d "$out_dir/.synthetic-app.XXXXXX")
